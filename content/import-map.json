@@ -1,0 +1,6209 @@
+{
+  "importedAt": "2026-11-30",
+  "entries": [
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 01",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "A1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 02",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "A2"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 03",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "A3"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 04",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "A4"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 05",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "A5"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 06",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "A6"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "AWS 07",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "A7"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 08",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K7"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 09",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K2"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 10",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K3"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 11",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K4"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 12",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K5"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "19",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "C14"
+      ],
+      "notes": [
+        "Принципы GitOps; отдельная карточка у владельца CI/CD.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "20",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "C15"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены.",
+        "Управление долей canary-трафика; K7 оставляет только обзор стратегий."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 13",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K6"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 14",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K8"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 15",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K9"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 16",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K11"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 17",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K12"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Kubernetes 18",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "K13"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "21",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T16"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "22",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T18"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "23",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "24",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T17"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "25",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T17"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "26",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "27",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "T19"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "28",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "C16"
+      ],
+      "notes": [
+        "Flux HelmRelease, valuesFrom и обновление ConfigMap.",
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "30",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "T20"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-30-ru",
+      "item": "Flux, Docker и рефакторинг 29",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "D12"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Ansible и 0_init.yml",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "AN13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Bash/BATS-тесты",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "C2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Docker/Podman и образы для CI",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "D5"
+      ],
+      "notes": [
+        "Параграф об оптимизации образов передан для объединения с D-карточками."
+      ],
+      "statuses": [
+        "assigned"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Jenkins/Gerrit и stages",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "C1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Kubernetes на VM для тестирования пакетов",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "K29"
+      ],
+      "notes": [
+        "Нейтральный практический опыт; объединить с K-сценарием тестовых Kubernetes-кластеров."
+      ],
+      "statuses": [
+        "assigned"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: PostgreSQL (продолжение на p2)",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "DB2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: «Рассказ о себе, практический опыт»",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "P1"
+      ],
+      "notes": [
+        "Самопрезентация, результаты и enterprise-вклад объединены в нейтральную методику; личная биография, стаж и непроверенные проценты не скопированы."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Задачи Kubernetes и тестирование пакетов",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [
+        "Повтор сценария Kubernetes для тестирования пакетов; не создавать фиктивную личную биографию."
+      ],
+      "statuses": [
+        "assigned"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: пакетирование и воспроизводимость",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "C4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 1",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L3"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Kafka",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "DB5"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: MongoDB",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "DB4"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Redis",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "DB3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: «Какие результаты»",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "P1"
+      ],
+      "notes": [
+        "Самопрезентация, результаты и enterprise-вклад объединены в нейтральную методику; личная биография, стаж и непроверенные проценты не скопированы."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Внедрял ли я GitOps?",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "C14"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Пролог: Понимаю ли я DevSecOps?",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "C17"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке. Личные утверждения преобразованы в нейтральную практическую формулировку; биография и неподтверждённые числа не приписываются учащемуся."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 2",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L4"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 3",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L7"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 4",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L8"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 5",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L9"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 6",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L10"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 7",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L11"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 8",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L12"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 9",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L13"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 10",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "V1"
+      ],
+      "notes": [
+        "Все сравнения контейнеров с VM/KVM/VMware объединены в одну карточку с различиями ядра, изоляции и применения."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 11",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L14"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 12",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L15"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 13",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L16"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 14",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "N1"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 15",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "N2"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 16",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L18"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 17",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L19"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 18",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "O1"
+      ],
+      "notes": [
+        "Повтор Netdata передан в общую тему наблюдаемости.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 19",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "O2"
+      ],
+      "notes": [
+        "Повтор rsyslog передан в общую тему наблюдаемости.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 20",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "L20"
+      ],
+      "notes": [
+        "Вложенный нумерованный пункт объясняет Bash-параметр; это часть ответа Linux 20, а не самостоятельный вопрос.",
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "answer-content",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 21",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "L21"
+      ],
+      "notes": [
+        "Подвопрос об аргументах функций сохранён в ответе на Linux 21; отдельный дубликат не создавался.",
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "answer-content",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 22",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L22"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 23",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L23"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 24",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L24"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 25",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L25"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 26",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L26"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 27",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L27"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Linux 28",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L28"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 1",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 2",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 3",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 4",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 5",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 10",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 11",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 12",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 13",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 14",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 6",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 7",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 8",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Тесты и пайплайны 9",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "C8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 1",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "N4"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 2",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "N5"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 3",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "A8"
+      ],
+      "notes": [
+        "Повтор AWS VPC: public/private subnet, NAT и IGW."
+      ],
+      "statuses": [
+        "included",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 4",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "N6"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 5",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "N7"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Сети 6",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "N8"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 1",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "K1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 2",
+      "pages": [
+        13,
+        14
+      ],
+      "questionIds": [
+        "K11",
+        "K12"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 3",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K18"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 4",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K17"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 5",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K19"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 6",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K20"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 7",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Мониторинг и логирование Kubernetes.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 10",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K22"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 11",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K8"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 12",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K25"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 13",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Повтор мониторинга и логирования Kubernetes.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 14",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K10"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 15 — диагностика",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K26",
+        "K9"
+      ],
+      "notes": [],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 16",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "D11"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 8",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "D1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Kubernetes 9",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "A1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Docker 1",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "V1"
+      ],
+      "notes": [
+        "Все сравнения контейнеров с VM/KVM/VMware объединены в одну карточку с различиями ядра, изоляции и применения.",
+        "Сравнение VM и контейнеров объединяет владелец темы виртуализации."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Docker 2",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "D10"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 1",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 2",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "K18"
+      ],
+      "notes": [
+        "Kubespray относится к развёртыванию Kubernetes; передан владельцу K."
+      ],
+      "statuses": [
+        "assigned",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 3",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 4",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 5",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 6",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 7",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 8",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 9",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 10",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 11",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "AN9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 12",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "AN10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 13",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "AN11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Ansible 14",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "AN12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 1",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 10",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 11",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T14"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 2",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 3",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 4",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 5",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 6",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 7",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 8",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 9",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "T12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 12",
+      "pages": [
+        21
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 13",
+      "pages": [
+        21
+      ],
+      "questionIds": [
+        "T15"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 14",
+      "pages": [
+        21,
+        22
+      ],
+      "questionIds": [
+        "T17"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке.",
+        "Это продолжение ответа о replace, а не новые вопросы; ignore_changes и create_before_destroy сохранены."
+      ],
+      "statuses": [
+        "answer_fragment",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 15",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "T6"
+      ],
+      "notes": [
+        "Workspaces, отдельные roots и Terragrunt — варианты ответа, не самостоятельные номерные вопросы.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "answer_fragment",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Terraform 16",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Observability 1",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "O5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Observability 2",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "O6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Observability 3",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "O7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "question-bank-23p",
+      "item": "Observability 4",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "O8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 1",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "L1"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 2",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "L2"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 3",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "L3"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 4",
+      "pages": [
+        1
+      ],
+      "questionIds": [
+        "L4"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 5",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L5"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 6",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L6"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 7",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L7"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 8",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L8"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 9",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L9"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 10",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L10"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 11",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L11"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 12",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L12"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 13",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L13"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 14",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "V1"
+      ],
+      "notes": [
+        "Все сравнения контейнеров с VM/KVM/VMware объединены в одну карточку с различиями ядра, изоляции и применения."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 15",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L14"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 16",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L15"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 17",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "L16"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 18",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L17"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 19",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "N1"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 20",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "N2"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 21",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L18"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 22",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "L19"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 23",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "O1"
+      ],
+      "notes": [
+        "Netdata находится в общей теме наблюдаемости.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 24",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "O2"
+      ],
+      "notes": [
+        "rsyslog находится в общей теме наблюдаемости.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 25",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "L20"
+      ],
+      "notes": [
+        "Вложенный нумерованный пункт объясняет Bash-параметр; это часть ответа Linux 25, а не самостоятельный вопрос.",
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "answer-content",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 26",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "L21"
+      ],
+      "notes": [
+        "Подвопрос об аргументах функций сохранён в ответе на Linux 26; отдельный дубликат не создавался.",
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "answer-content",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 27",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L22"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 28",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L23"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 29",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L24"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 30",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "L25"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 31",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L26"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 32",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L27"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Linux 33",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "L28"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 1",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "C2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 2",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "C3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 3",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "C4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 4",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "C5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 5",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "C6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 10",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 11",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 12",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 13",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 14",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 6",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 7",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 8",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Тесты и пайплайны 9",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 1",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "N3"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 2",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "N4"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 3",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "N5"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 4",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "A8"
+      ],
+      "notes": [
+        "Public/private subnet, NAT и IGW относятся к AWS VPC."
+      ],
+      "statuses": [
+        "included",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 5",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "N6"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 6",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "N7"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 7",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "P4"
+      ],
+      "notes": [
+        "Общая отказоустойчивость инфраструктуры, не отдельный сетевой протокол.",
+        "Повтор общей отказоустойчивости объединён с HA/FT; сохранены N+1, failover, репликация, fault domains, RTO и RPO."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Сети 8",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "N8"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 1",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "K1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 2",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "K11"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 3",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "N9"
+      ],
+      "notes": [
+        "VRRP — общий сетевой протокол; контекст VIP сохранён в K11.",
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 10",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [
+        "Ошибочно пронумерованный пункт ответа к Kubernetes 5, самостоятельного вопроса нет."
+      ],
+      "statuses": [
+        "answer-fragment"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 11",
+      "pages": [
+        14,
+        15
+      ],
+      "questionIds": [
+        "K11",
+        "K12"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 4",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K25"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 5",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 6–10 — пункты ответа к 5",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [
+        "Ошибочно пронумерованный пункт ответа к Kubernetes 5, самостоятельного вопроса нет."
+      ],
+      "statuses": [
+        "answer-fragment"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 7",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [
+        "Ошибочно пронумерованный пункт ответа к Kubernetes 5, самостоятельного вопроса нет."
+      ],
+      "statuses": [
+        "answer-fragment"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 8",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [
+        "Ошибочно пронумерованный пункт ответа к Kubernetes 5, самостоятельного вопроса нет."
+      ],
+      "statuses": [
+        "answer-fragment"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 9",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [
+        "Ошибочно пронумерованный пункт ответа к Kubernetes 5, самостоятельного вопроса нет."
+      ],
+      "statuses": [
+        "answer-fragment"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 12",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K14"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 13",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K15"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 14",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K15"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 15",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K18"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 16",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K16"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 17",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "K17"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 18",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "K19"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 19",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "K20"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 20",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "K21"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 21",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Наблюдаемость Kubernetes.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 22",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "D1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 23",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "K24"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 27",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "A1"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 28",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K22"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 29",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K23"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 30",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K8"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 31",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K25"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 32",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Мониторинг и логирование Kubernetes.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 33",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K10"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 34 — диагностика",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "K26",
+        "K9"
+      ],
+      "notes": [],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Kubernetes 35",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "D11"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 1",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "D2"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 2",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "D4"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 3",
+      "pages": [
+        19
+      ],
+      "questionIds": [
+        "D5"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 10",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D10"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 4",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "V1"
+      ],
+      "notes": [
+        "Все сравнения контейнеров с VM/KVM/VMware объединены в одну карточку с различиями ядра, изоляции и применения.",
+        "Повтор сравнения VM и контейнеров."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 5",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D7"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 6",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D8"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 7 — bridge vs host",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D3",
+        "D7"
+      ],
+      "notes": [
+        "Начало пункта повторяет ответ CMD/ENTRYPOINT (D7); повреждённый заголовок bridge vs host восстановлен в D3."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 8",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D6"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Docker 9",
+      "pages": [
+        20
+      ],
+      "questionIds": [
+        "D9"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 1",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "AN1"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 2",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "AN2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 3",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "K18"
+      ],
+      "notes": [
+        "Повтор вопроса Kubespray передан владельцу K для объединения."
+      ],
+      "statuses": [
+        "assigned",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 4",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "AN3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 5",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "AN4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 6",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "AN5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 7",
+      "pages": [
+        22
+      ],
+      "questionIds": [
+        "K20"
+      ],
+      "notes": [
+        "Вопрос о точке в YAML фактически относится к контексту Go templates/Helm; передан владельцу K (ответ продолжается на p23)."
+      ],
+      "statuses": [
+        "assigned",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 10",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 11",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 12",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN4"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 13",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 14",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 15",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 16",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 8",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 9",
+      "pages": [
+        23
+      ],
+      "questionIds": [
+        "AN6"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 17",
+      "pages": [
+        24
+      ],
+      "questionIds": [
+        "AN11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Ansible 18",
+      "pages": [
+        24
+      ],
+      "questionIds": [
+        "AN12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 1",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 2",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T4"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 3",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 4",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 5",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 6",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 7",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 8",
+      "pages": [
+        25
+      ],
+      "questionIds": [
+        "T9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 10",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 11",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 12",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 13",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T14"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 14",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 15",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T15"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 9",
+      "pages": [
+        26
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 16",
+      "pages": [
+        27
+      ],
+      "questionIds": [
+        "T17"
+      ],
+      "notes": [
+        "Нумерованные способы работы с replace сохранены внутри ответа.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "answer_fragment",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 17",
+      "pages": [
+        27
+      ],
+      "questionIds": [
+        "T6"
+      ],
+      "notes": [
+        "Нумерация вариантов multi-environment не стала новыми вопросами.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "answer_fragment",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 18",
+      "pages": [
+        27
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Terraform 19",
+      "pages": [
+        28
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Observability 1",
+      "pages": [
+        29
+      ],
+      "questionIds": [
+        "O4"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Observability 2",
+      "pages": [
+        29
+      ],
+      "questionIds": [
+        "O5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Observability 3",
+      "pages": [
+        29
+      ],
+      "questionIds": [
+        "O6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Observability 4",
+      "pages": [
+        29
+      ],
+      "questionIds": [
+        "O7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "devops-bank-29p",
+      "item": "Observability 5",
+      "pages": [
+        29
+      ],
+      "questionIds": [
+        "O8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Linux 1",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "V2"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Linux 2",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L4"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Linux 3",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [
+        "Kubernetes для разных целевых дистрибутивов и тестирование пакетов."
+      ],
+      "statuses": [
+        "included",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Linux 4",
+      "pages": [
+        2
+      ],
+      "questionIds": [
+        "L29"
+      ],
+      "notes": [
+        "Личный вопрос превращён в методику ответа и практические критерии; оборванная подсказка не восстановлена как выдуманная биография."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 10",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "V6"
+      ],
+      "notes": [
+        "Личный вопрос превращён в методику ответа и практические критерии; оборванная подсказка не восстановлена как выдуманная биография."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 11",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N14",
+        "N15",
+        "N16",
+        "N17"
+      ],
+      "notes": [
+        "Один составной вопрос разделён на самостоятельные понятия: TCP handshake, HTTP keep-alive, DNS TTL и BGP."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 5",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N7"
+      ],
+      "notes": [
+        "Смысловой повтор объединён с другими формулировками; сохранены уникальные пояснения и полезные примеры."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 6 (9.2)",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N10"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 7 (9.3)",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N11"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 8 (9.4)",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N12"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Networking & DNS 9 (9.5)",
+      "pages": [
+        3
+      ],
+      "questionIds": [
+        "N13"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "12",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "C1",
+        "C13"
+      ],
+      "notes": [
+        "Составной исходный пункт разделён на самостоятельные проверяемые навыки; все части сохранены."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "13",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "C1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "14",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "C13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "15",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "C11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "16",
+      "pages": [
+        4
+      ],
+      "questionIds": [
+        "C1",
+        "C11"
+      ],
+      "notes": [
+        "Составной исходный пункт разделён на самостоятельные проверяемые навыки; все части сохранены."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "18",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "19",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "20",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "21",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "22",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "23",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "24",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "25",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "AN8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Ansible 17",
+      "pages": [
+        5
+      ],
+      "questionIds": [
+        "K18"
+      ],
+      "notes": [
+        "Kubespray передан владельцу K для объединения с повторами."
+      ],
+      "statuses": [
+        "assigned",
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "26",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "AN9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "27",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "AN7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "28",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "AN10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "29",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "AN11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "30",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "AN12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Ansible 31",
+      "pages": [
+        6
+      ],
+      "questionIds": [
+        "P2"
+      ],
+      "notes": [
+        "Сохранён навык согласования границ Terraform/Ansible/Docker; определения отдельных инструментов остаются в профильных темах."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "32",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "33",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T2"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "34",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "35",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "36",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "37",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "38",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "39",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T9"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "40",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "41",
+      "pages": [
+        7
+      ],
+      "questionIds": [
+        "T11"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "42",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "T12"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "43",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "T13"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "44",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "T1"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "45",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "T21"
+      ],
+      "notes": [
+        "Самостоятельный вопрос сохранён, формулировка и ответ отредактированы и проверены."
+      ],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Terraform 46",
+      "pages": [
+        8
+      ],
+      "questionIds": [
+        "P3"
+      ],
+      "notes": [
+        "Самостоятельный практический вопрос сохранён и отредактирован."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "51",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "C1"
+      ],
+      "notes": [
+        "Определение CI/CD относится к CI/CD, несмотря на заголовок раздела исходника.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 47",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 48",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K19"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 49",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 50",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 52",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 53",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 54",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 55",
+      "pages": [
+        9
+      ],
+      "questionIds": [
+        "K22"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "58",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Мониторинг и логирование Kubernetes.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 56",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "K8"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 57",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "K25"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 59",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "K10"
+      ],
+      "notes": [],
+      "statuses": [
+        "included"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 60 — диагностика",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "K26",
+        "K9"
+      ],
+      "notes": [],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Kubernetes 61 — etcd",
+      "pages": [
+        10
+      ],
+      "questionIds": [
+        "DB1",
+        "K27"
+      ],
+      "notes": [
+        "etcd → K27; NFS/Ceph/S3 → владелец темы databases/storage.",
+        "Часть NFS/Ceph/S3 сохранена в DB1; часть etcd/quorum/snapshot принадлежит Kubernetes и покрывается content_cloud."
+      ],
+      "statuses": [
+        "split-across-topics",
+        "split_between_topics"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Docker & Nginx 62",
+      "pages": [
+        11
+      ],
+      "questionIds": [
+        "K28"
+      ],
+      "notes": [
+        "Исходное утверждение о редкости образов заменено проверяемым объяснением границ контейнерного тестирования CloudLinux в K28."
+      ],
+      "statuses": [
+        "statement-integrated"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "63",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O1",
+        "O2"
+      ],
+      "notes": [
+        "Составной исходный пункт разделён на самостоятельные проверяемые навыки; все части сохранены."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "64",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O2"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "65",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O3"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "67",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O5"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "68",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O6"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "69",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O7"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "70",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "O8"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Observability & Monitoring 66",
+      "pages": [
+        12
+      ],
+      "questionIds": [
+        "L11"
+      ],
+      "notes": [
+        "Linux performance: CPU/RAM/I/O, затем strace/perf/flamegraphs; согласовано объединение с L11.",
+        "Общий Linux performance troubleshooting дополнен в карточке CPU/RAM/I/O; strace, perf и flamegraphs сохранены как следующий шаг диагностики."
+      ],
+      "statuses": [
+        "assigned",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "71",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "C10"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "72",
+      "pages": [
+        13
+      ],
+      "questionIds": [
+        "C14"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "73",
+      "pages": [
+        14
+      ],
+      "questionIds": [
+        "DB2",
+        "DB3"
+      ],
+      "notes": [
+        "Составной исходный пункт разделён на самостоятельные проверяемые навыки; все части сохранены."
+      ],
+      "statuses": [
+        "split"
+      ],
+      "disposition": "split"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Virtualization 74",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "K29"
+      ],
+      "notes": [
+        "Практика Kubernetes-кластера на VM для тестирования пакетов; согласовано с владельцем K."
+      ],
+      "statuses": [
+        "included",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Virtualization 75",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "V3"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Virtualization 76",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "V1"
+      ],
+      "notes": [
+        "Все сравнения контейнеров с VM/KVM/VMware объединены в одну карточку с различиями ядра, изоляции и применения.",
+        "Повтор сравнения VM и контейнеров."
+      ],
+      "statuses": [
+        "assigned-to-other-topic",
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Virtualization 77",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "V4"
+      ],
+      "notes": [
+        "Самостоятельный исходный вопрос сохранён; формулировка и ответ отредактированы."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Virtualization 78",
+      "pages": [
+        15
+      ],
+      "questionIds": [
+        "V5"
+      ],
+      "notes": [
+        "Личный вопрос превращён в методику ответа и практические критерии; оборванная подсказка не восстановлена как выдуманная биография."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "79",
+      "pages": [
+        16
+      ],
+      "questionIds": [
+        "C17"
+      ],
+      "notes": [
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "80",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "C4"
+      ],
+      "notes": [
+        "Автоматизация сборки/доставки пакетов относится к CI/CD.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке."
+      ],
+      "statuses": [
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "81",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "AN13"
+      ],
+      "notes": [
+        "Настройка окружения alt-php/MariaDB через Ansible/Bash относится к provisioning.",
+        "Смысловые варианты и повторы объединены; конкретный сценарий и полезные детали сохранены в общей карточке.",
+        "Фрагмент про Ansible/Bash, alt-php и MariaDB превращён в проверяемый сценарий подготовки окружения."
+      ],
+      "statuses": [
+        "answer_fragment",
+        "merged",
+        "transferred"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "Scripting 82",
+      "pages": [
+        17
+      ],
+      "questionIds": [
+        "L30"
+      ],
+      "notes": [
+        "Личный вопрос превращён в методику ответа и практические критерии; оборванная подсказка не восстановлена как выдуманная биография."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "General SRE / Ops 83",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "P1"
+      ],
+      "notes": [
+        "Самопрезентация, результаты и enterprise-вклад объединены в нейтральную методику; личная биография, стаж и непроверенные проценты не скопированы."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "General SRE / Ops 84",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "P4"
+      ],
+      "notes": [
+        "Повтор общей отказоустойчивости объединён с HA/FT; сохранены N+1, failover, репликация, fault domains, RTO и RPO."
+      ],
+      "statuses": [
+        "merged"
+      ],
+      "disposition": "included"
+    },
+    {
+      "document": "topic-bank-18p",
+      "item": "General SRE / Ops 85",
+      "pages": [
+        18
+      ],
+      "questionIds": [
+        "P5"
+      ],
+      "notes": [
+        "Самостоятельный практический вопрос сохранён и отредактирован."
+      ],
+      "statuses": [
+        "retained"
+      ],
+      "disposition": "included"
+    }
+  ]
+}

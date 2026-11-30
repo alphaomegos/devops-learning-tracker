@@ -1,4 +1,7 @@
 import bank from '../data/questions.json';
+import demoArchive from '../content/demo/manifest.json';
+
+const retiredDemoIds = new Set(demoArchive.questionIds);
 
 const PIN_ITERATIONS = 100000;
 const AUTH_TTL = 30 * 24 * 60 * 60;
@@ -13,6 +16,7 @@ for (const question of bank.questions) {
 }
 const publicTopics = bank.topics.map((topic) => ({
   id: topic.id,
+  prefix: topic.prefix,
   title: topic.title,
   description: topic.description,
   count: questionCounts.get(topic.id) || 0,
@@ -307,11 +311,23 @@ function sessionView(row, includeAnswers = false) {
   return result;
 }
 
+async function archiveDemoSession(env, row) {
+  if (!row || row.finished_at || !JSON.parse(row.deck_json).some((question) => retiredDemoIds.has(question.id))) return row;
+  // A previous Worker can still create a demo deck between the D1 migration
+  // and the new deployment becoming live. Close that deck without touching
+  // its answers or counters; the update also serializes with a late grade.
+  await env.DB.prepare(`UPDATE training_sessions
+    SET finished_at = ?, revealed = 0, version = version + 1
+    WHERE id = ? AND user_id = ? AND finished_at IS NULL`)
+    .bind(new Date().toISOString(), row.id, row.user_id).run();
+  return env.DB.prepare('SELECT * FROM training_sessions WHERE id = ? AND user_id = ?').bind(row.id, row.user_id).first();
+}
+
 async function loadSession(env, userId, sessionId) {
   const row = await env.DB.prepare('SELECT * FROM training_sessions WHERE id = ? AND user_id = ?')
     .bind(sessionId, userId).first();
   if (!row) fail(404, 'SESSION_NOT_FOUND', 'Тренировка не найдена.');
-  return row;
+  return archiveDemoSession(env, row);
 }
 
 const summaryColumns = `id, user_id, started_at, finished_at, topics_json,
@@ -328,17 +344,18 @@ async function bootstrap(request, env) {
     recentSessions: [],
   };
   if (!user) return json(base);
-  const [stats, active, recent] = await Promise.all([
+  const previous = await env.DB.prepare('SELECT * FROM training_sessions WHERE user_id = ? AND finished_at IS NULL').bind(user.id).first();
+  const active = await archiveDemoSession(env, previous);
+  const [stats, recent] = await Promise.all([
     env.DB.prepare(`
       SELECT COUNT(*) AS sessions, COALESCE(SUM(cursor), 0) AS total,
       COALESCE(SUM(correct_count), 0) AS correct, COALESCE(SUM(incorrect_count), 0) AS incorrect
       FROM training_sessions WHERE user_id = ? AND finished_at IS NOT NULL
     `).bind(user.id).first(),
-    env.DB.prepare('SELECT * FROM training_sessions WHERE user_id = ? AND finished_at IS NULL').bind(user.id).first(),
     env.DB.prepare(`SELECT ${summaryColumns} FROM training_sessions
       WHERE user_id = ? AND finished_at IS NOT NULL ORDER BY finished_at DESC, id DESC LIMIT 5`).bind(user.id).all(),
   ]);
-  return json({ ...base, stats, activeSession: active ? sessionView(active) : null, recentSessions: recent.results.map(sessionSummary) });
+  return json({ ...base, stats, activeSession: active && !active.finished_at ? sessionView(active) : null, recentSessions: recent.results.map(sessionSummary) });
 }
 
 function shuffle(values) {
@@ -363,13 +380,16 @@ async function startSession(env, user, body) {
   const topics = [...new Set(body.topics)].sort();
   const deck = shuffle(bank.questions.filter((question) => !topics.length || topics.includes(question.topic)));
   if (!deck.length) fail(400, 'EMPTY_TOPIC', 'В выбранных темах пока нет вопросов.');
-  await env.DB.prepare(`
-    INSERT OR IGNORE INTO training_sessions (id, user_id, started_at, topics_json, deck_json)
-    VALUES (?, ?, ?, ?, ?)
-  `).bind(crypto.randomUUID(), user.id, new Date().toISOString(), JSON.stringify(topics), JSON.stringify(deck)).run();
-  const row = await env.DB.prepare('SELECT * FROM training_sessions WHERE user_id = ? AND finished_at IS NULL').bind(user.id).first();
-  if (!row) fail(409, 'STALE_SESSION', 'Состояние тренировки изменилось. Обнови страницу.');
-  return json(sessionView(row));
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await env.DB.prepare(`
+      INSERT OR IGNORE INTO training_sessions (id, user_id, started_at, topics_json, deck_json)
+      VALUES (?, ?, ?, ?, ?)
+    `).bind(crypto.randomUUID(), user.id, new Date().toISOString(), JSON.stringify(topics), JSON.stringify(deck)).run();
+    const existing = await env.DB.prepare('SELECT * FROM training_sessions WHERE user_id = ? AND finished_at IS NULL').bind(user.id).first();
+    const row = await archiveDemoSession(env, existing);
+    if (row && !row.finished_at) return json(sessionView(row));
+  }
+  fail(409, 'STALE_SESSION', 'Состояние тренировки изменилось. Обнови страницу.');
 }
 
 function validateQuestionId(body) {

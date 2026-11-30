@@ -1,0 +1,36 @@
+{
+  "documents": [
+    {
+      "id": "devops-30-ru",
+      "filename": "DevOps_Interview_30_Questions_RU_FIXED.pdf",
+      "pages": 5,
+      "sha256": "31c633c71a86519b5a2f08a7b4a2b149e9b18f7639df5e72614f6a7257c858cc",
+      "identicalFiles": []
+    },
+    {
+      "id": "question-bank-23p",
+      "filename": "База вопросов(1).pdf",
+      "pages": 23,
+      "sha256": "cf9e16678e046311596129c917c582e8e4721d5b106be9561b8d8bdae0d0f77b",
+      "identicalFiles": [
+        "База вопросов.pdf"
+      ]
+    },
+    {
+      "id": "devops-bank-29p",
+      "filename": "БазаВопросовДевОпс.pdf",
+      "pages": 29,
+      "sha256": "4ff82be555d39ec57f2ed9fa6ff513daa8f0963a6d002d2ba7f027c6f50098a5",
+      "identicalFiles": []
+    },
+    {
+      "id": "topic-bank-18p",
+      "filename": "Вопросы_к_собеседованию_по_темам_1(1).pdf",
+      "pages": 18,
+      "sha256": "f7d8cfdbd82f61b9a65d95c95cf66434eb9b7a765ad1f22a41e2570a98724ed1",
+      "identicalFiles": [
+        "Вопросы_к_собеседованию_по_темам_1.pdf"
+      ]
+    }
+  ]
+}

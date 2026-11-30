@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 import { Miniflare } from 'miniflare';
+import { loadContent } from '../scripts/content.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const origin = 'https://devops.test';
@@ -12,14 +13,14 @@ const fixture = {
   version: 1,
   updatedAt: '2026-11-30',
   topics: [
-    { id: 'linux', title: 'Linux', description: 'Диагностика Linux' },
-    { id: 'aws', title: 'AWS', description: 'Облачная инфраструктура' },
+    { id: 'linux', prefix: 'L', title: 'Linux', description: 'Диагностика Linux' },
+    { id: 'aws', prefix: 'A', title: 'AWS', description: 'Облачная инфраструктура' },
   ],
   questions: [
-    { id: 'linux-001', topic: 'linux', title: 'Диск заполнен', question: 'Что проверить при ENOSPC?', answer: 'Проверь блоки и inode.', keyPoints: ['df -h', 'df -i'], sources: [{ title: 'GNU', url: 'https://www.gnu.org/software/coreutils/manual/' }] },
-    { id: 'linux-002', topic: 'linux', title: 'Высокая нагрузка', question: 'Почему растёт load average?', answer: 'Проверь runnable и uninterruptible задачи.', keyPoints: ['vmstat', 'iostat'], sources: [{ title: 'Linux', url: 'https://docs.kernel.org/' }] },
-    { id: 'aws-001', topic: 'aws', title: 'Доступ к S3', question: 'Как выдать доступ приложению?', answer: 'Назначь IAM role и минимальные разрешения.', keyPoints: ['IAM role', 'Least privilege'], sources: [{ title: 'AWS', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/' }] },
-    { id: 'aws-002', topic: 'aws', title: 'Multi-AZ', question: 'Как пережить отказ зоны?', answer: 'Размести компоненты в нескольких AZ.', keyPoints: ['Multi-AZ', 'Failover'], sources: [{ title: 'AWS', url: 'https://docs.aws.amazon.com/' }] },
+    { id: 'L1', topic: 'linux', title: 'Диск заполнен', question: 'Что проверить при ENOSPC?', answer: 'Проверь блоки и inode.', keyPoints: ['df -h', 'df -i'], sources: [{ title: 'GNU', url: 'https://www.gnu.org/software/coreutils/manual/' }] },
+    { id: 'L2', topic: 'linux', title: 'Высокая нагрузка', question: 'Почему растёт load average?', answer: 'Проверь runnable и uninterruptible задачи.', keyPoints: ['vmstat', 'iostat'], sources: [{ title: 'Linux', url: 'https://docs.kernel.org/' }] },
+    { id: 'A1', topic: 'aws', title: 'Доступ к S3', question: 'Как выдать доступ приложению?', answer: 'Назначь IAM role и минимальные разрешения.', keyPoints: ['IAM role', 'Least privilege'], sources: [{ title: 'AWS', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/' }] },
+    { id: 'A2', topic: 'aws', title: 'Multi-AZ', question: 'Как пережить отказ зоны?', answer: 'Размести компоненты в нескольких AZ.', keyPoints: ['Multi-AZ', 'Failover'], sources: [{ title: 'AWS', url: 'https://docs.aws.amazon.com/' }] },
   ],
 };
 
@@ -122,6 +123,7 @@ describe('DevOps Challenge Worker with a real D1 database', { concurrency: false
     assert.equal(result.data.user, null);
     assert.equal(result.data.questionCount, 4);
     assert.deepEqual(result.data.topics.map((topic) => topic.count), [2, 2]);
+    assert.deepEqual(result.data.topics.map((topic) => topic.prefix), ['L', 'A']);
     assert.deepEqual(result.data.stats, { sessions: 0, total: 0, correct: 0, incorrect: 0 });
     assert.equal(result.data.activeSession, null);
     assert.equal(JSON.stringify(result.data).includes('Проверь блоки'), false);
@@ -235,6 +237,7 @@ describe('DevOps Challenge Worker with a real D1 database', { concurrency: false
     const id = current.id;
     assert.equal(current.questionCount, 2);
     assert.equal(current.current.topic, 'linux');
+    assert.match(current.current.id, /^L[12]$/);
     assert.equal(current.current.revealed, false);
     assert.equal('answer' in current.current, false);
     assert.equal((await post('/api/sessions', cookie, { topics: ['aws'] })).data.id, id);
@@ -370,6 +373,101 @@ describe('DevOps Challenge Worker with a real D1 database', { concurrency: false
     assert.equal((await request('/api/history', { cookie: '__Host-devops_session=broken' })).status, 401);
     const fresh = await login();
     assert.equal((await request('/api/history', { cookie: `${fresh.cookie}; ${fresh.cookie}` })).status, 401);
+  });
+
+  it('archives active demo decks without changing saved answers, completed history or new coded decks', async () => {
+    const { cookie } = await login();
+    const session = (await post('/api/sessions', cookie, { topics: ['linux'] })).data;
+    const row = await db.prepare('SELECT * FROM training_sessions WHERE id = ?').bind(session.id).first();
+    const demoDeck = JSON.parse(row.deck_json).map((question, index) => ({ ...question, id: `linux-00${index + 1}` }));
+    const grades = [{ questionId: demoDeck[0].id, correct: true, answeredAt: new Date().toISOString() }];
+    await db.prepare('UPDATE training_sessions SET deck_json = ?, results_json = ?, cursor = 1, correct_count = 1 WHERE id = ?')
+      .bind(JSON.stringify(demoDeck), JSON.stringify(grades), session.id).run();
+    const before = await db.prepare('SELECT * FROM training_sessions WHERE id = ?').bind(session.id).first();
+    await db.prepare(`INSERT INTO training_sessions
+      (id, user_id, started_at, finished_at, topics_json, deck_json, results_json, cursor, correct_count, incorrect_count, version)
+      SELECT 'old-demo-history', user_id, started_at, '2026-11-29T12:00:00.000Z', topics_json, deck_json, results_json, cursor, correct_count, incorrect_count, version
+      FROM training_sessions WHERE id = ?`).bind(session.id).run();
+    const past = await db.prepare("SELECT * FROM training_sessions WHERE id = 'old-demo-history'").first();
+    const other = await login('Other');
+    const production = (await post('/api/sessions', other.cookie, { topics: ['aws'] })).data;
+    const otherBefore = await db.prepare('SELECT * FROM training_sessions WHERE id = ?').bind(production.id).first();
+    const usersBefore = (await db.prepare('SELECT * FROM users ORDER BY id').all()).results;
+    const migration = (await readFile(resolve(root, 'migrations/0002_archive_demo_sessions.sql'), 'utf8')).replace(/^--.*$/gm, '').trim();
+    assert.equal((await db.prepare(migration).run()).meta.changes, 1);
+    assert.equal((await db.prepare(migration).run()).meta.changes, 0);
+    const after = await db.prepare('SELECT * FROM training_sessions WHERE id = ?').bind(session.id).first();
+    for (const field of ['deck_json', 'results_json', 'cursor', 'correct_count', 'incorrect_count', 'user_id']) assert.equal(after[field], before[field]);
+    assert.ok(after.finished_at);
+    assert.deepEqual((await db.prepare('SELECT * FROM users ORDER BY id').all()).results, usersBefore);
+    assert.deepEqual(await db.prepare("SELECT * FROM training_sessions WHERE id = 'old-demo-history'").first(), past);
+    assert.deepEqual(await db.prepare('SELECT * FROM training_sessions WHERE id = ?').bind(production.id).first(), otherBefore);
+    assert.equal((await request('/api/bootstrap', { cookie })).data.activeSession, null);
+    const saved = (await request(`/api/sessions/${session.id}`, { cookie })).data;
+    assert.equal(saved.answers[0].questionId, 'linux-001');
+    assert.equal(saved.answers[0].answer, demoDeck[0].answer);
+    assert.equal(saved.answers[0].correct, true);
+    const next = (await post('/api/sessions', cookie, { topics: ['linux'] })).data;
+    assert.match(next.current.id, /^L[12]$/);
+  });
+
+  it('retires demo sessions created by an old Worker after the migration, including stale tabs', async () => {
+    const { cookie } = await login();
+    const migration = (await readFile(resolve(root, 'migrations/0002_archive_demo_sessions.sql'), 'utf8')).replace(/^--.*$/gm, '').trim();
+    await db.prepare(migration).run();
+    async function simulateOldWorker() {
+      const session = (await post('/api/sessions', cookie, { topics: ['linux'] })).data;
+      const deck = fixture.questions.filter((q) => q.topic === 'linux').map((q, i) => ({ ...q, id: `linux-00${i + 1}` }));
+      const results = [{ questionId: deck[0].id, correct: false, answeredAt: new Date().toISOString() }];
+      await db.prepare('UPDATE training_sessions SET deck_json = ?, results_json = ?, cursor = 1, incorrect_count = 1, revealed = 1 WHERE id = ?')
+        .bind(JSON.stringify(deck), JSON.stringify(results), session.id).run();
+      return session;
+    }
+    const first = await simulateOldWorker();
+    const home = (await request('/api/bootstrap', { cookie })).data;
+    assert.equal(home.activeSession, null);
+    assert.deepEqual(home.stats, { sessions: 1, total: 1, correct: 0, incorrect: 1 });
+    assert.equal(home.recentSessions[0].id, first.id);
+    const saved = (await request(`/api/sessions/${first.id}`, { cookie })).data;
+    assert.equal(saved.answers[0].questionId, 'linux-001');
+    assert.equal(saved.answers[0].correct, false);
+    const stale = await simulateOldWorker();
+    assert.equal((await post(`/api/sessions/${stale.id}/answers`, cookie, { questionId: 'linux-002', correct: true })).data.code, 'SESSION_FINISHED');
+    const third = await simulateOldWorker();
+    const newSession = (await post('/api/sessions', cookie, { topics: ['aws'] })).data;
+    assert.notEqual(newSession.id, third.id);
+    assert.match(newSession.current.id, /^A[12]$/);
+    assert.equal((await request(`/api/sessions/${third.id}`, { cookie })).data.answeredCount, 1);
+  });
+
+  it('stores a complete real production deck and preserves its Markdown answer and stable code', async () => {
+    const production = loadContent(root).bank;
+    await mf.dispose();
+    mf = createRuntime(await bundle(production));
+    db = await mf.getD1Database('DB');
+    try {
+      const { cookie } = await login();
+      const home = (await request('/api/bootstrap', { cookie })).data;
+      assert.equal(home.questionCount, production.questions.length);
+      assert.equal(home.topics.length, production.topics.length);
+      const session = (await post('/api/sessions', cookie, { topics: [] })).data;
+      assert.equal(session.questionCount, production.questions.length);
+      assert.match(session.current.id, /^[A-Z]{1,3}[1-9][0-9]*$/);
+      const original = production.questions.find((q) => q.id === session.current.id);
+      const revealed = (await post(`/api/sessions/${session.id}/reveal`, cookie, { questionId: original.id })).data;
+      assert.equal(revealed.current.answer, original.answer);
+      assert.deepEqual(revealed.current.sources, original.sources);
+      assert.equal((await post(`/api/sessions/${session.id}/answers`, cookie, { questionId: original.id, correct: true })).status, 200);
+      const completed = (await post(`/api/sessions/${session.id}/finish`, cookie)).data;
+      assert.equal(completed.answers[0].questionId, original.id);
+      assert.equal(completed.answers[0].answer, original.answer);
+      const stored = await db.prepare('SELECT deck_json FROM training_sessions WHERE id = ?').bind(session.id).first();
+      assert.equal(JSON.parse(stored.deck_json).length, production.questions.length);
+    } finally {
+      await mf.dispose();
+      mf = createRuntime(originalScript);
+      db = await mf.getD1Database('DB');
+    }
   });
 
   it('survives a runtime restart and preserves old question snapshots after updating the bank', async () => {

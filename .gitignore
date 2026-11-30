@@ -11,3 +11,6 @@ coverage/
 .DS_Store
 .vscode/
 .idea/
+
+# Built from content/questions; never edit the generated runtime bank.
+data/questions.json

@@ -26,5 +26,13 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "build": {
+    "command": "npm run content:build",
+    "watch_dir": [
+      "content/questions",
+      "content/bank.json",
+      "content/sources.json"
+    ]
   }
 }

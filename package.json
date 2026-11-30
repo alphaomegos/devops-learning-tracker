@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Практический тренажёр собеседований для Senior DevOps",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "check": "node scripts/check.mjs",
@@ -15,7 +17,9 @@
     "deploy": "node scripts/cloudflare.mjs deploy",
     "launch": "node scripts/cloudflare.mjs launch",
     "db:local": "wrangler d1 migrations apply DB --local",
-    "db:remote": "wrangler d1 migrations apply DB --remote"
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "content:build": "node scripts/build-content.mjs",
+    "content:check": "node scripts/build-content.mjs --check"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

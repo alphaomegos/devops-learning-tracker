@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "defaultLocale": "ru",
+  "updatedAt": "2026-11-30",
+  "topics": [
+    {
+      "id": "linux",
+      "prefix": "L",
+      "ru": {
+        "title": "Linux",
+        "description": "Процессы, ресурсы, файловые системы и диагностика ОС."
+      }
+    },
+    {
+      "id": "networking",
+      "prefix": "N",
+      "ru": {
+        "title": "Сети и Cloudflare",
+        "description": "TCP/IP, DNS, HTTP, маршрутизация и пограничные сервисы."
+      }
+    },
+    {
+      "id": "virtualization",
+      "prefix": "V",
+      "ru": {
+        "title": "Виртуализация",
+        "description": "KVM, виртуальные машины, гипервизоры и тестовые стенды."
+      }
+    },
+    {
+      "id": "containers",
+      "prefix": "D",
+      "ru": {
+        "title": "Docker и контейнеры",
+        "description": "Образы, Dockerfile, сети, хранение и запуск контейнеров."
+      }
+    },
+    {
+      "id": "kubernetes",
+      "prefix": "K",
+      "ru": {
+        "title": "Kubernetes",
+        "description": "Нагрузки, сеть, хранение, Helm и эксплуатация кластеров."
+      }
+    },
+    {
+      "id": "aws",
+      "prefix": "A",
+      "ru": {
+        "title": "AWS",
+        "description": "Облачные сервисы, VPC, балансировка и доступ к данным."
+      }
+    },
+    {
+      "id": "terraform",
+      "prefix": "T",
+      "ru": {
+        "title": "Terraform",
+        "description": "Состояние, модули, окружения и безопасные изменения."
+      }
+    },
+    {
+      "id": "ansible",
+      "prefix": "AN",
+      "ru": {
+        "title": "Ansible",
+        "description": "Роли, inventory, идемпотентность и автоматизация настройки."
+      }
+    },
+    {
+      "id": "cicd",
+      "prefix": "C",
+      "ru": {
+        "title": "CI/CD и GitOps",
+        "description": "Пайплайны, стратегии доставки, GitOps и DevSecOps."
+      }
+    },
+    {
+      "id": "observability",
+      "prefix": "O",
+      "ru": {
+        "title": "Наблюдаемость",
+        "description": "Метрики, логи, алерты и поиск причин сбоев."
+      }
+    },
+    {
+      "id": "databases",
+      "prefix": "DB",
+      "ru": {
+        "title": "Базы данных и хранение",
+        "description": "PostgreSQL, Redis, MongoDB, Kafka и системы хранения."
+      }
+    },
+    {
+      "id": "practice",
+      "prefix": "P",
+      "ru": {
+        "title": "Инженерная практика",
+        "description": "Архитектура, надёжность, документация и профессиональный опыт."
+      }
+    }
+  ]
+}
