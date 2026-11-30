@@ -12,12 +12,19 @@
     {
       "binding": "DB",
       "database_name": "devops-challenge",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ef462338-e782-4741-846f-d620f322ea76",
       "migrations_dir": "migrations"
     }
   ],
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "devops.alphaomegos.com", "custom_domain": true }],
-  "observability": { "enabled": true }
+  "routes": [
+    {
+      "pattern": "devops.alphaomegos.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
 }
