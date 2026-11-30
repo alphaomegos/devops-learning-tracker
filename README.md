@@ -1,52 +1,158 @@
-# DevOps Portfolio
+# DevOps Challenge
 
-A small but realistic full-stack demo service used for planning and tracking steps to create a strong DevOps portfolio.
+Тренажёр собеседований для Senior DevOps. Практические ситуации, развёрнутые ответы и личная история тренировок.
 
-The application lets you plan portfolio items (Docker project, Jenkins pipeline, AWS deployment, Terraform infra, monitoring, etc.), break them down into sub-tasks, and track progress.
-It is designed to look and behave like a real microservice in a containerized environment.
+**Адрес после публикации:** https://devops.alphaomegos.com/
 
-You can:
-- see the current portfolio tasks
-- add new items and sub-tasks (e.g. "Dockerize app", "Set up Jenkins pipeline")
-- group them by category (Docker, Jenkins, AWS, Terraform, Monitoring)
-- track progress via checkmarks
+**Главная:** https://alphaomegos.com/
 
----
+## Что умеет первая версия
 
-## Features
+- Вход по имени и PIN из четырёх цифр. Свободное имя создаёт учётную запись автоматически. Регистр имени не имеет значения; пробелы нормализуются. Сброса PIN нет.
+- Общая база из 72 вопросов по девяти темам: Linux, Kubernetes, Terraform, Ansible, AWS, контейнеры, сети, CI/CD и наблюдаемость.
+- Выбор одной, нескольких или всех тем. Случайный порядок без повторов внутри тренировки.
+- Сначала вопрос, затем кнопка «Ответ», развёрнутый разбор, ключевые пункты и ссылки на официальную документацию.
+- Самостоятельная оценка: «Ответил правильно» или «Нужно повторить».
+- После каждого действия прогресс записывается в базу. Незавершённую тренировку можно продолжить после обновления страницы или с другого устройства.
+- Кнопка «Закончить» сохраняет итог: время, темы, количество оценённых вопросов, правильные и неправильные ответы. В истории доступен разбор каждого ответа.
+- Одна активная тренировка на учётную запись. Двойные клики и повторные запросы не увеличивают результат; конфликтующие вкладки получают актуальное состояние.
 
-- **Full-stack app**: Flask backend + simple HTML/JS frontend
-- **PostgreSQL storage** instead of in-memory lists
-- **Containerized** with a Docker/Podman-compatible image
-- **Compose stack**: `web` + `db` services wired together
-- **Health check endpoint**: `GET /health`
-- Simple DB initialization on startup (`CREATE TABLE IF NOT EXISTS ...`)
+Статистика отражает самостоятельную оценку. Автоматической проверки ответа и восстановления PIN в этой версии нет.
 
----
+## Стек
 
-## Tech Stack
+Один Cloudflare Worker отдаёт HTML/CSS/JavaScript и JSON API. Cloudflare D1 хранит пользователей, сессии входа и тренировки. Вопросы версионируются в `data/questions.json`; сервер делает снимок выбранной колоды при старте тренировки. Обновление вопросов не переписывает прошлые результаты.
 
-- **Backend:** Python 3.12, Flask
-- **Database:** PostgreSQL 16
-- **Containers:** Docker / Podman compatible image
-- **Orchestration:** docker-compose / podman-compose
+Фронтенд без сборки и внешних CDN. Сервер написан на JavaScript с Web Crypto. Версии инструментов закреплены в `package-lock.json`. Docker, PostgreSQL и отдельный VPS для этого проекта не требуются.
 
----
+## Локальный запуск на Debian 13
 
-## Architecture
+Нужны Git, Node.js **22 или новее** и npm. Node.js 24 подходит. В пустой каталог, который подготовлен для проекта:
 
-```text
-+--------------------------+
-|    DevOps Learning UI    |  -->  Browser (HTML + JS)
-+------------+-------------+
-             |
-             v
-+------------+-------------+        +------------------------+
-|      Flask API (web)     | <----> |   PostgreSQL (db)      |
-|  /, /api/tasks, /health  |        |   tasks table          |
-+--------------------------+        +------------------------+
-            |
-         Container
-            |
-       docker-compose
-я
+```bash
+cd ~/Repository/DEVOPS
+git clone https://github.com/alphaomegos/devops-learning-tracker.git .
+npm ci
+npm run dev
+```
+
+Открыть http://localhost:8787/.
+
+`npm run dev` создаёт локальный секрет в `.dev.vars`, применяет миграции к **локальной** D1 и запускает Wrangler. Файлы `.dev.vars` и `.wrangler/` исключены из Git. Локальная база не обращается к производственной базе. Сохраняй `.dev.vars`, если хочешь продолжать пользоваться прежними локальными учётками.
+
+## Первая публикация в Cloudflare
+
+Используй Cloudflare-аккаунт, где уже находятся `alphaomegos.com` и Worker главной страницы. GitHub-токен не предоставляет доступ к Cloudflare.
+
+```bash
+npx wrangler login
+npx wrangler whoami
+npm run launch
+```
+
+Команда `launch` последовательно:
+
+1. Находит существующую D1 с именем `devops-challenge` или создаёт её. Записывает настоящий `database_id` в `wrangler.jsonc`; нулевой ID в репозитории предназначен только для первоначального локального запуска.
+2. Проверяет структуру банка вопросов и синтаксис кода, применяет миграции к удалённой D1 и публикует Worker `devops-challenge`.
+3. Проверяет секреты Worker. Если `AUTH_SECRET` ещё отсутствует, генерирует его и передаёт Cloudflare через stdin. Существующий секрет сохраняется. До первоначальной установки секрета вход показывает понятную ошибку настройки.
+
+Custom Domain `devops.alphaomegos.com` задан в `wrangler.jsonc`. После успешной публикации Cloudflare привяжет его к Worker. `workers.dev` и публичные preview-адреса выключены, как у главной страницы. Если Wrangler предлагает выбрать аккаунт, выбирай аккаунт с зоной `alphaomegos.com`.
+
+После привязки D1 сохрани её ID в Git — он не является паролем:
+
+```bash
+git add wrangler.jsonc
+git commit -m "Configure production D1 binding"
+git push
+```
+
+**`AUTH_SECRET` создаётся один раз.** Не заменяй и не удаляй его при обновлениях: он участвует в проверке существующих PIN. Без прежнего секрета вход в уже созданные учётные записи будет невозможен. Обычный `npm run deploy` сохраняет секрет. Повторный `npm run launch` также не заменяет его.
+
+Для выполнения шагов отдельно:
+
+```bash
+npm run setup:cloudflare
+npm run deploy
+npm run secret:init
+```
+
+Если один шаг не удался, исправь причину и повтори команду. Уже созданная база будет использована повторно; применённые миграции не выполняются второй раз.
+
+## Главная страница
+
+В отдельном репозитории [alphaomegos/homepage](https://github.com/alphaomegos/homepage) добавлена четвёртая карточка **DevOps Challenge** со ссылкой на `https://devops.alphaomegos.com/`. Сначала опубликуй тренажёр, затем в локальной копии `homepage`:
+
+```bash
+git pull --ff-only
+npm ci
+npm run deploy
+```
+
+Изменения GitHub сами по себе не публикуются: у этих проектов используется ручной деплой через Wrangler.
+
+## Обновление общей базы вопросов
+
+Редактируй `data/questions.json`. Формат вопроса:
+
+```json
+{
+  "id": "linux-009",
+  "topic": "linux",
+  "title": "Краткое название ситуации",
+  "question": "Условие практического вопроса",
+  "answer": "Развёрнутый ответ.\n\nСледующий абзац.",
+  "keyPoints": ["Ключевой тезис", "Ещё один тезис", "Важное ограничение"],
+  "sources": [{ "title": "Официальная документация", "url": "https://example.org/docs" }]
+}
+```
+
+У каждого вопроса уникальный стабильный `id`. Не переиспользуй существующий ID для другого вопроса. `topic` должен присутствовать в массиве `topics`. Обновляй `updatedAt` при изменении банка. Для команд внутри текста поддерживаются обратные кавычки; HTML в тексте не исполняется.
+
+```bash
+npm run check
+npm test
+npm run build
+git add data/questions.json
+git commit -m "Expand interview question bank"
+git push
+npm run deploy
+```
+
+Новые тренировки используют обновлённые вопросы. Активные и завершённые сессии сохраняют свои снимки. Миграции D1 нужны только при изменении структуры данных, добавление вопросов их не требует.
+
+## Данные и вход
+
+D1 содержит четыре таблицы: `users`, `auth_sessions`, `auth_limits`, `training_sessions`. История доступна только владельцу учётной записи. PIN хешируется через PBKDF2-SHA256 с индивидуальной солью и серверным секретом; в базе нет открытых PIN. Сессионные токены случайные, в D1 записываются только их SHA-256-хеши. Cookie имеет HttpOnly, SameSite=Lax и Secure на HTTPS; действует 30 дней. Выход отзывает текущую сессию входа.
+
+Вход ограничен 10 попытками на имя и 50 на IP за 15-минутное окно; учитываются и успешные попытки. Изменяющие запросы проверяют Origin и размер JSON. Публичные HTTP-страницы перенаправляются на HTTPS, изменение данных по HTTP запрещено. HTTP разрешён только для локальных `localhost`, `127.0.0.1` и `[::1]`.
+
+Четырёхзначный PIN — простой вход для учебного проекта. Не используй его как защиту чувствительных рабочих данных. Вопросы и разборы общие; личные заметки, токены инфраструктуры и рабочие секреты приложению не нужны.
+
+## Проверки
+
+```bash
+npm run check   # структура банка, уникальность ID, темы, источники, синтаксис JS
+npm test        # интеграционные тесты в настоящем workerd и локальной D1
+npm run build  # проверка упаковки Worker без публикации
+```
+
+Интеграционные проверки включают регистрацию и конкурирующее занятие имени, вход/выход, контроль доступа между пользователями, ограничения попыток, выдачу ответа, случайную колоду, оценку и завершение, повторные запросы и конкурирующие вкладки, перезапуск хранилища, сохранение старого банка в истории, HTTPS и защиту Origin.
+
+## Основные файлы
+
+| Путь | Назначение |
+|---|---|
+| `public/` | Интерфейс и статические ресурсы |
+| `src/worker.js` | API, вход, выбор вопросов и сохранение сессий |
+| `data/questions.json` | Общий банк вопросов и источников |
+| `migrations/` | Версионируемая схема D1 |
+| `tests/worker.test.js` | Интеграционные проверки |
+| `scripts/` | Локальный запуск, валидация, первая настройка и публикация |
+| `wrangler.jsonc` | Имя Worker, домен и привязка D1 |
+
+### Документация платформы
+
+- [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
+- [D1: команды Wrangler](https://developers.cloudflare.com/d1/wrangler-commands/)
+- [Workers: секреты](https://developers.cloudflare.com/workers/configuration/secrets/)
+- [Workers: Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)

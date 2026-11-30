@@ -1,0 +1,1385 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30",
+  "topics": [
+    {
+      "id": "linux",
+      "title": "Linux",
+      "description": "Процессы, память, файловые системы и systemd"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "description": "Надёжность приложений, сеть, планирование и хранение"
+    },
+    {
+      "id": "terraform",
+      "title": "Terraform",
+      "description": "State, изменения инфраструктуры и безопасные миграции"
+    },
+    {
+      "id": "ansible",
+      "title": "Ansible",
+      "description": "Идемпотентность, роли и управляемое развёртывание"
+    },
+    {
+      "id": "aws",
+      "title": "AWS",
+      "description": "Сеть, IAM, доступность и восстановление"
+    },
+    {
+      "id": "containers",
+      "title": "Контейнеры",
+      "description": "Образы, сборки, изоляция и жизненный цикл"
+    },
+    {
+      "id": "networking",
+      "title": "Сети",
+      "description": "DNS, TLS, TCP и диагностика соединений"
+    },
+    {
+      "id": "cicd",
+      "title": "CI/CD",
+      "description": "Поставка изменений, артефакты и безопасность пайплайнов"
+    },
+    {
+      "id": "observability",
+      "title": "Наблюдаемость",
+      "description": "Метрики, алерты, логи, трассировки и SLO"
+    }
+  ],
+  "questions": [
+    {
+      "id": "linux-001",
+      "topic": "linux",
+      "title": "Высокий load при свободном CPU",
+      "question": "На сервере с 16 CPU load average вырос до 40, но загрузка CPU около 25%. Пользователи жалуются на задержки. Какие гипотезы проверишь и как отличишь нехватку CPU от ожидания I/O?",
+      "answer": "Load average учитывает runnable-задачи и задачи в непрерываемом ожидании; высокий load сам по себе не доказывает нехватку процессора. Сопоставлю число CPU, очередь выполнения, состояния процессов и динамику задержек: vmstat 1, ps с полями state и wchan, iostat -xz 1. Проверю диски, сетевые файловые системы и сообщения ядра.\n\nЕсли много D-задач, ищу общий ресурс ожидания; если растёт runnable-очередь при насыщенном CPU — профиль потребления процессора. PSI в /proc/pressure/ помогает оценить потери времени из-за CPU, памяти и I/O. Решение выбираю после локализации ограничения, сохраняя метрики до вмешательства.",
+      "keyPoints": [
+        "Load не равен проценту CPU",
+        "Различить очередь CPU и состояние D",
+        "Сопоставить I/O, PSI и пользовательские задержки"
+      ],
+      "sources": [
+        {
+          "title": "Linux man-pages: proc_loadavg(5)",
+          "url": "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+        },
+        {
+          "title": "Linux kernel: Pressure Stall Information",
+          "url": "https://docs.kernel.org/accounting/psi.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-002",
+      "topic": "linux",
+      "title": "Место не освободилось после удаления лога",
+      "question": "Удалили большой лог, но df всё ещё показывает заполненный раздел, а du — гораздо меньше занятых данных. Как найдёшь причину и освободишь место с минимальным влиянием на сервис?",
+      "answer": "Проверю, что df и du относятся к одному mount point, затем ищу удалённые, но открытые файлы через lsof +L1 или /proc/<pid>/fd. Удаление имени файла не освобождает его блоки, пока остаются открытые дескрипторы. Дополнительно проверю inode через df -i, вложенные mount points и особенности файловой системы.\n\nДля подтверждённого лога использую поддерживаемый сервисом reopen/rotation или контролируемый restart. Перед этим оценю свободный запас и сохранность нужных журналов. Исправлю logrotate и обработку сигнала приложением; произвольное обнуление дескриптора может повредить данные и не является универсальным решением.",
+      "keyPoints": [
+        "Проверить открытые удалённые файлы",
+        "Закрыть дескриптор штатным способом",
+        "Исправить ротацию и контролировать inode"
+      ],
+      "sources": [
+        {
+          "title": "Linux man-pages: unlink(2)",
+          "url": "https://man7.org/linux/man-pages/man2/unlink.2.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-003",
+      "topic": "linux",
+      "title": "OOM при свободной памяти на хосте",
+      "question": "Процесс периодически завершается с SIGKILL. На хосте в это время остаётся несколько гигабайт свободной памяти. Он запущен в cgroup v2. Как установишь, был ли это OOM, и что будешь менять?",
+      "answer": "Сначала подтвержу причину по журналу ядра, событиям supervisor и счётчикам cgroup; SIGKILL или код 137 сами по себе OOM не доказывают. Найду cgroup процесса и проверю memory.max, memory.current, memory.events и memory.stat, включая ограничения предков. Cgroup может исчерпать собственный лимит при свободной памяти хоста.\n\nРазделю анонимную память, page cache и пики нагрузки, сопоставлю их с профилем приложения. memory.high вызывает reclaim/throttling, а memory.max задаёт жёсткую границу и может привести к OOM. Устраню утечку или изменю лимит с учётом вместимости хоста; добавлю наблюдение за пиками и oom_kill.",
+      "keyPoints": [
+        "Подтвердить OOM, не полагаться на код 137",
+        "Проверить лимиты cgroup и предков",
+        "Разделить утечку, cache и рабочие пики"
+      ],
+      "sources": [
+        {
+          "title": "Linux kernel: Control Group v2",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-004",
+      "topic": "linux",
+      "title": "Сервис стартует раньше нужного mount",
+      "question": "После перезагрузки systemd-сервис иногда пишет данные в пустой каталог /srv/data вместо подключённого диска. Ручной restart помогает. Как исправишь зависимости и проверишь результат?",
+      "answer": "Сопоставлю журнал загрузки, unit сервиса и mount unit. Для необходимого пути добавлю RequiresMountsFor=/srv/data: это подтянет нужные mount units и порядок запуска. After= задаёт порядок между jobs, но само по себе не требует запуска другой unit; зависимость и порядок нужно задавать осмысленно.\n\nПроверю UUID и параметры монтирования, поведение при недоступном диске и права. После daemon-reload проверю unit, затем выполню контролируемый тест загрузки и отказа mount. Приложению полезно явно отказываться от работы без нужного хранилища, чтобы отсутствие диска не превращалось в незаметную запись в root filesystem.",
+      "keyPoints": [
+        "Различать ordering и requirement dependencies",
+        "Использовать RequiresMountsFor для пути",
+        "Проверить загрузку и отказ диска"
+      ],
+      "sources": [
+        {
+          "title": "systemd: systemd.unit",
+          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-005",
+      "topic": "linux",
+      "title": "Too many open files после изменения ulimit",
+      "question": "API возвращает Too many open files. В shell ulimit -n увеличили, однако systemd-сервис продолжает падать. Что проверишь и как отличишь маленький лимит от утечки дескрипторов?",
+      "answer": "Посмотрю /proc/<pid>/limits и число/типы дескрипторов в /proc/<pid>/fd, а также systemctl show для LimitNOFILE. Лимит интерактивного shell не меняет уже работающий процесс и не задаёт окружение системного сервиса. Проверю, является ли ошибка процессным EMFILE или общесистемным ENFILE.\n\nНастрою LimitNOFILE в drop-in unit, выполню daemon-reload и согласованный restart; затем проверю лимит нового PID. Одновременно сопоставлю рост сокетов и файлов с трафиком и временем жизни запросов. Монотонный рост после снятия нагрузки требует поиска утечки: увеличение лимита даст лишь временный запас.",
+      "keyPoints": [
+        "Проверить фактические limits процесса",
+        "Менять systemd drop-in, затем проверить новый PID",
+        "Отличить ёмкость от утечки"
+      ],
+      "sources": [
+        {
+          "title": "systemd: systemd.exec",
+          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-006",
+      "topic": "linux",
+      "title": "Тысячи zombie-процессов",
+      "question": "В ps обнаружены тысячи процессов в состоянии Z. Коллега предлагает kill -9 для каждого. Что происходит, чем это опасно и какое исправление предложишь?",
+      "answer": "Zombie уже завершился, но родитель не забрал статус через wait/waitpid. Сигнал такому процессу проблему не исправит; нужно найти PPID и выяснить, почему родитель не выполняет reap. Zombie не выполняет код, но сохраняет запись процесса, и массовое накопление может исчерпать доступные PID/слоты.\n\nИсправлю обработку завершения дочерних процессов и SIGCHLD в приложении. Для срочного восстановления возможен контролируемый restart родителя с оценкой влияния; осиротевших потомков подберёт init или subreaper. В контейнере проверю, кто является PID 1 и способен ли он забирать статусы дочерних процессов.",
+      "keyPoints": [
+        "Zombie уже завершён",
+        "Найти и исправить родителя",
+        "Оценить PID exhaustion и PID 1 контейнера"
+      ],
+      "sources": [
+        {
+          "title": "Linux man-pages: wait(2)",
+          "url": "https://man7.org/linux/man-pages/man2/wait.2.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-007",
+      "topic": "linux",
+      "title": "Атомарное обновление конфигурации",
+      "question": "Скрипт обновляет конфигурационный файл, а сервис иногда читает пустой или частично записанный файл. Как организовать замену и чем атомарность отличается от устойчивости к отключению питания?",
+      "answer": "Создам временный файл в том же каталоге/файловой системе, запишу содержимое, выставлю права и владельца, проверю синтаксис. Затем заменю целевой путь через rename. Читатель по имени увидит старый или новый файл; открытые ранее дескрипторы могут продолжать ссылаться на старый inode. Между разными файловыми системами такая схема rename не работает.\n\nДля устойчивости к сбою питания нужны проверенные fsync файла перед rename и fsync каталога после него, с обработкой ошибок. Атомарная видимость сама по себе не гарантирует сохранение записи на носителе. Reload выполняю только после успешной валидации и замены, сохраняя путь отката.",
+      "keyPoints": [
+        "Временный файл на той же файловой системе",
+        "Валидация и rename для атомарной видимости",
+        "fsync файла и каталога для durability"
+      ],
+      "sources": [
+        {
+          "title": "Linux man-pages: fsync(2)",
+          "url": "https://man7.org/linux/man-pages/man2/fsync.2.html"
+        },
+        {
+          "title": "Linux man-pages: rename(2)",
+          "url": "https://man7.org/linux/man-pages/man2/rename.2.html"
+        }
+      ]
+    },
+    {
+      "id": "linux-008",
+      "topic": "linux",
+      "title": "Права правильные, но SELinux запрещает доступ",
+      "question": "После переноса web-контента в /srv/www nginx получает Permission denied, хотя владелец и mode выглядят корректно. Как диагностируешь и исправишь это на RHEL-подобной системе?",
+      "answer": "Проверю обычные UNIX-права, ACL и доступ к каждому родительскому каталогу, затем SELinux: getenforce, ls -Z, ps -eZ и AVC-события через ausearch -m AVC,USER_AVC -ts recent. Сравню контекст объекта и домен процесса с ожидаемой политикой; причиной может быть ошибочная метка или неподходящий boolean.\n\nДля нестандартного пути задам постоянное правило через semanage fcontext с подходящим типом и применю restorecon. Если нужна запись, выберу минимально необходимые разрешения для конкретных каталогов. Проверю повтор запроса и отсутствие новых AVC. Генерацию локального allow-модуля рассматриваю после проверки меток и штатных настроек политики.",
+      "keyPoints": [
+        "Проверить DAC/ACL и AVC",
+        "Исправить постоянную метку пути",
+        "Дать минимальные права и повторить проверку"
+      ],
+      "sources": [
+        {
+          "title": "Red Hat: troubleshooting SELinux",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/troubleshooting-problems-related-to-selinux_using-selinux"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-001",
+      "topic": "kubernetes",
+      "title": "CrashLoopBackOff после релиза",
+      "question": "После выкладки несколько Pod находятся в CrashLoopBackOff. Новый образ успешно скачан. Как построишь диагностику и примешь решение о rollback?",
+      "answer": "Зафиксирую масштаб и влияние, сверю изменённые image digest, конфигурацию и Secret/ConfigMap. Изучу describe/events, current и previous logs конкретного контейнера, lastState, reason и exit code. CrashLoopBackOff описывает повторные неудачные запуски с задержкой, а причина может быть в конфигурации, правах, OOM или probe.\n\nПроверю init containers, команду запуска и зависимости; для образа без shell использую разрешённый debug-контейнер или копию Pod. Если сервис деградирует, откатываю проверенную совместимую версию, сохранив диагностические данные. Отдельно проверяю совместимость с уже выполненной миграцией БД: откат Deployment не откатывает данные.",
+      "keyPoints": [
+        "Смотреть previous logs и lastState",
+        "Разделить ошибку приложения, OOM и probe",
+        "Сохранить данные и проверить совместимость rollback"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Debug Running Pods",
+          "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-002",
+      "topic": "kubernetes",
+      "title": "Pod Pending при низкой загрузке узлов",
+      "question": "kubectl top показывает свободные CPU и память, но новый Pod остаётся Pending с FailedScheduling. Почему это возможно и как устранить причину без случайного уменьшения requests?",
+      "answer": "Начну с событий Pod: scheduler проверяет resource requests и ограничения размещения, а не текущий процент загрузки. Сравню requests Pod с allocatable и уже зарезервированными requests каждого узла; учту init containers и overhead. Затем проверю taints/tolerations, affinity, topology, PVC и доступное число Pod.\n\nУстраню конкретное ограничение: добавлю подходящую ёмкость, скорректирую конфликтующие правила или обоснованно пересмотрю requests по измерениям. Занижение requests без оценки пиков может вызвать overcommit и eviction. Проверю успешное размещение и запас для rolling update и потери узла.",
+      "keyPoints": [
+        "Использовать FailedScheduling events",
+        "Сравнить requests с allocatable",
+        "Проверить topology, taints и PVC"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Resource Management",
+          "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-003",
+      "topic": "kubernetes",
+      "title": "Service не отвечает при работающих Pod",
+      "question": "Pod отвечает по своему IP, но приложение из другого Pod не может обратиться к нему через Service. Какими проверками локализуешь разрыв?",
+      "answer": "Проверю DNS отдельно от IP-подключения, затем Service selector, port/targetPort и EndpointSlices с ready endpoints. Сопоставлю labels Pod и проверю, что приложение слушает ожидаемый адрес и порт. Запрошу каждый endpoint из того же сетевого контекста, где проявляется ошибка.\n\nЕсли endpoints исправны, исследую NetworkPolicy и реализацию Service dataplane: kube-proxy либо соответствующий CNI/eBPF-компонент. Проверю, зависит ли сбой от узла или зоны. Захват пакетов и события помогут отличить drop от отказа TCP и ошибки приложения; изменение DNS не исправит пустые EndpointSlices.",
+      "keyPoints": [
+        "Разделить DNS, Service IP и Pod IP",
+        "Проверить selector, targetPort и ready endpoints",
+        "Исследовать policy и фактический dataplane"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Debug Services",
+          "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-004",
+      "topic": "kubernetes",
+      "title": "Проверка БД в liveness вызывает каскадный сбой",
+      "question": "При кратком отказе БД liveness всех API Pod начинает падать, Pod перезапускаются, а после восстановления БД сервис долго не приходит в норму. Как изменишь probes?",
+      "answer": "Liveness должна выявлять состояние, исправляемое перезапуском конкретного контейнера. Общая недоступность БД обычно перезапуском API не исправляется и создаёт каскадную нагрузку. Readiness определяет способность обслуживать трафик; её зависимость от БД выбираю по тому, какие запросы сервис ещё может корректно выполнять.\n\nДля долгой инициализации добавлю startup probe: до её успеха liveness и readiness не выполняются. Настрою пороги и timeouts по реальным временам, проверю обработку отказов зависимостей, backoff и восстановление. Тест должен показать отсутствие restart storm и предсказуемое возвращение Pod в ready.",
+      "keyPoints": [
+        "Liveness проверяет восстанавливаемость через restart",
+        "Readiness отражает способность обслуживать запросы",
+        "Startup probe защищает долгую инициализацию"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Liveness, Readiness, and Startup Probes",
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-005",
+      "topic": "kubernetes",
+      "title": "Drain блокируется PodDisruptionBudget",
+      "question": "У приложения две реплики и PDB с minAvailable: 2. Плановое обновление узла зависает на drain. Почему и как провести обслуживание, сохранив доступность?",
+      "answer": "PDB запрещает добровольную эвакуацию, если после неё доступных реплик станет меньше minAvailable. При двух здоровых репликах и требовании двух запас на eviction равен нулю. Проверю состояние реплик, allowedDisruptions и возможность размещения дополнительной реплики.\n\nВременно увеличу число реплик с проверкой readiness и распределения по узлам либо согласованно пересмотрю бюджет доступности. PDB не предотвращает аппаратные отказы и не управляет rolling update Deployment так же, как Eviction API; это отдельные механизмы. Перед drain проверю ёмкость и особенности stateful-нагрузки, после — восстановление устойчивой топологии.",
+      "keyPoints": [
+        "У PDB должен быть запас для eviction",
+        "Проверить readiness и свободную ёмкость",
+        "PDB не гарантирует защиту от аварий узла"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Disruptions",
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-006",
+      "topic": "kubernetes",
+      "title": "Ошибки запросов во время rolling update",
+      "question": "Все readiness checks зелёные, но при rolling update появляются короткие серии 502 и оборванные запросы. Какие механизмы завершения Pod проверишь?",
+      "answer": "Проверю обработку SIGTERM приложением, прекращение приёма новых запросов и завершение уже начатых. Сопоставлю время удаления endpoint с обновлением ingress/load balancer, длительностью keep-alive и terminationGracePeriodSeconds. Готовность нового Pod и корректное завершение старого — разные части процесса.\n\nПри необходимости настрою preStop и draining с учётом того, что hook расходует общий grace period. Дам приложению достаточно времени до SIGKILL, проверю maxUnavailable/maxSurge и реальную ёмкость. Воспроизведу rollout под длительными запросами и проверю метрики ошибок; фиксированная задержка без измерений только скрывает гонку.",
+      "keyPoints": [
+        "Проверить SIGTERM и draining",
+        "Учесть propagation endpoints и keep-alive",
+        "Grace period включает preStop"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Pod Lifecycle",
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+        },
+        {
+          "title": "Kubernetes: Termination of Pods",
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-007",
+      "topic": "kubernetes",
+      "title": "PVC остаётся Pending",
+      "question": "Новый PVC остаётся Pending, а StorageClass использует WaitForFirstConsumer. Это ошибка? Какие данные нужны, если Pod тоже не стартует?",
+      "answer": "При WaitForFirstConsumer provisioning/binding откладывается до появления потребителя, чтобы учесть topology его размещения. Сам по себе Pending PVC до создания Pod может быть ожидаемым. Проверю events PVC и Pod, provisioner/CSI, параметры StorageClass и ограничения зон.\n\nЕсли Pod существует, ищу конфликт ресурсов, affinity и доступности хранилища. Прямой nodeName обходит scheduler и может оставить такой PVC Pending; для выбора узла использую поддерживаемые scheduling constraints. Проверю access modes и квоты. Не удаляю существующий PVC без проверки reclaimPolicy, резервной копии и риска потери данных.",
+      "keyPoints": [
+        "Отличить ожидаемое ожидание потребителя от ошибки",
+        "Сопоставить topology Pod и volume",
+        "Не обходить scheduler через nodeName"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Storage Classes",
+          "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-008",
+      "topic": "kubernetes",
+      "title": "Кто может прочитать Secret",
+      "question": "Разработчику запретили get/list Secrets, но оставили создание Pod в namespace. Можно ли считать секреты защищёнными от него и какие меры нужны?",
+      "answer": "Возможность создать Pod, использующий Secret, может позволить получить его значение через контейнер, даже без прямого get Secrets. Поэтому проверяю совокупные полномочия: создание workload, exec, доступ к service accounts и admission controls. Base64 в манифесте не является шифрованием.\n\nРазделю доверительные границы namespace и RBAC, ограничу опасные Pod specs и доступ к etcd. Настрою шифрование Secret at rest, аудит, короткоживущие учётные данные и ротацию. Приложениям выдам только необходимые секреты; утечку в logs, env dumps и Git контролирую отдельно.",
+      "keyPoints": [
+        "Создание Pod может раскрыть Secret",
+        "Оценить совокупные RBAC-права",
+        "Шифрование at rest, аудит и ротация"
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Good practices for Secrets",
+          "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+        }
+      ]
+    },
+    {
+      "id": "terraform-001",
+      "topic": "terraform",
+      "title": "Заблокированный state",
+      "question": "CI job оборвался во время terraform apply, и следующий запуск не получает state lock. Коллега предлагает сразу использовать -lock=false. Как восстановишь работу?",
+      "answer": "Проверю backend, workspace, lock ID, владельца и время операции, затем убежусь, что исходный apply действительно завершён и других писателей нет. Если процесс ещё работает, дождусь его или корректно остановлю. Блокировка защищает согласованность state; её обход создаёт риск параллельной записи.\n\nДля подтверждённого осиротевшего lock применю штатный force-unlock с правильным ID, после сохранения доступной версии state. Затем выполню plan и сверю фактические ресурсы: часть изменений могла успеть примениться. Добавлю сериализацию apply в CI и проверю восстановление после прерывания; поддержка locking зависит от backend.",
+      "keyPoints": [
+        "Подтвердить отсутствие активного writer",
+        "Снять только подтверждённый stale lock",
+        "Перепроверить реальность через plan"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: State Locking",
+          "url": "https://developer.hashicorp.com/terraform/language/state/locking"
+        }
+      ]
+    },
+    {
+      "id": "terraform-002",
+      "topic": "terraform",
+      "title": "Изменение инфраструктуры через консоль",
+      "question": "Во время инцидента инженер вручную изменил security group. После этого Terraform хочет вернуть старые правила. Как обработать drift и когда уместен refresh-only?",
+      "answer": "Сравню текущую инфраструктуру, конфигурацию и state, выясню цель аварийного изменения. Если оно должно остаться, внесу его в код и проверю обычный plan; если временное — согласованно верну желаемое состояние через Terraform. Источник решения — принятая конфигурация и требования доступа.\n\nplan -refresh-only позволяет увидеть изменение наблюдаемого состояния без плана исправления ресурсов. Применение refresh-only обновляет state, но не меняет HCL и не делает ручное изменение постоянным желаемым состоянием. Последующий обычный plan всё ещё может предложить откат. Решение фиксирую в review и проверяю доступ после apply.",
+      "keyPoints": [
+        "Разделить HCL, state и фактическое состояние",
+        "Осознанно принять или отменить drift",
+        "Refresh-only не исправляет конфигурацию"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: Manage resource drift",
+          "url": "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift"
+        }
+      ]
+    },
+    {
+      "id": "terraform-003",
+      "topic": "terraform",
+      "title": "Переход с count на for_each",
+      "question": "Список серверов с count нужно заменить на map с for_each. Первый plan предлагает удалить и создать все VM. Как выполнить рефакторинг с сохранением существующих ресурсов?",
+      "answer": "Terraform идентифицирует instance по адресу в state: числовой индекс count и строковый ключ for_each — разные адреса. Составлю явное соответствие каждого старого адреса реальной VM и новому стабильному ключу. Добавлю moved blocks для этих переходов; в поддерживаемом сценарии альтернативой служит state mv.\n\nИзолирую изменение адресов от изменения параметров ресурсов, сохраню backup state и проверю plan на отсутствие непреднамеренных replacements. Применю миграцию для каждого окружения. Исторические moved blocks сохраняю, пока они нужны для обновления со старых версий модуля.",
+      "keyPoints": [
+        "Явно сопоставить index и стабильный key",
+        "Использовать moved/state mv",
+        "Не смешивать переименование с заменой параметров"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: Refactor modules",
+          "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+        }
+      ]
+    },
+    {
+      "id": "terraform-004",
+      "topic": "terraform",
+      "title": "Секрет с sensitive попал в state",
+      "question": "Пароль БД объявлен как sensitive, но обнаружен в terraform.tfstate. Ошибка ли это? Как организуешь хранение state и передачу секретов?",
+      "answer": "sensitive скрывает значение в части пользовательского вывода, но само по себе не исключает его из state и plan. Проверю, где хранятся эти файлы и артефакты CI, кто может их читать и какие журналы уже получили секрет. Утёкший пароль заменю и проверю использование.\n\nДля state настрою защищённый remote backend с шифрованием, минимальным доступом, версиями и аудитом; state не храню в Git. Где поддерживаются подходящие ephemeral/write-only механизмы, оценю их отдельно. Доступ к secret manager и краткоживущие credentials уменьшают объём секретов, которые вообще проходят через Terraform.",
+      "keyPoints": [
+        "sensitive маскирует вывод, но не гарантирует отсутствие в state",
+        "Защитить state и plan как секреты",
+        "Ротация после утечки и минимизация данных"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: Protect sensitive input variables",
+          "url": "https://docs.hashicorp.com/terraform/tutorials/configuration-language/sensitive-variables"
+        },
+        {
+          "title": "Terraform: Manage sensitive data",
+          "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+        }
+      ]
+    },
+    {
+      "id": "terraform-005",
+      "topic": "terraform",
+      "title": "Слишком много depends_on",
+      "question": "После добавления depends_on между целыми модулями plan показывает много known after apply и неожиданных replacements. Почему и как уменьшить лишние изменения?",
+      "answer": "Обычно Terraform строит зависимости из ссылок на конкретные атрибуты. depends_on на модуль расширяет зависимость на все его действия, поэтому план становится консервативнее: чтение data sources может отложиться, а значения стать неизвестными. Это иногда приводит к replacement зависимых ресурсов.\n\nПередам нужные outputs в inputs через явные выражения и удалю широкие зависимости, которые лишь дублируют граф. depends_on оставлю для реальной скрытой зависимости, которую нельзя выразить данными, с пояснением причины. Сравню планы до и после и проверю, что порядок создания и удаления остаётся корректным.",
+      "keyPoints": [
+        "Предпочитать зависимости через значения",
+        "Широкий depends_on расширяет unknowns",
+        "Оставлять явную зависимость для скрытого поведения"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: depends_on",
+          "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+        }
+      ]
+    },
+    {
+      "id": "terraform-006",
+      "topic": "terraform",
+      "title": "Замена ресурса с данными",
+      "question": "Изменение параметра базы данных требует replacement. Достаточно ли добавить create_before_destroy и prevent_destroy, чтобы гарантировать безопасный переход?",
+      "answer": "create_before_destroy меняет порядок, но требует возможности одновременного существования объектов: имён, квот, адресов и ёмкости. Он не переносит данные и не обеспечивает корректный cutover. prevent_destroy блокирует соответствующий план, пока правило присутствует; удаление resource block убирает и эту защиту.\n\nДля БД разработаю отдельный план миграции: проверенная копия/репликация, согласованность, переключение клиентов, критерии успеха и rollback. Изучу provider-specific replacement и план зависимостей. Проверю сценарий на тестовых данных и подтвердю восстановление до production apply.",
+      "keyPoints": [
+        "Lifecycle не переносит данные",
+        "Проверить квоты, имена и зависимости",
+        "Нужны миграция, cutover и проверенный rollback"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: lifecycle",
+          "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+        }
+      ]
+    },
+    {
+      "id": "terraform-007",
+      "topic": "terraform",
+      "title": "Восстановление потерянного state",
+      "question": "State production потерян, но ресурсы продолжают работать. Terraform предлагает создать всё заново. Как восстановить управление и чего нельзя делать автоматически?",
+      "answer": "Остановлю apply и проверю версии remote backend, backups и историю CI: восстановление актуального state обычно проще полного импорта. Проверю правильность backend/workspace и учётных данных, чтобы не принять ошибку подключения за потерю. Сопоставлю состояние с фактическими ресурсами.\n\nЕсли восстановить state невозможно, создам точные resource blocks и import blocks с правильными ID, постепенно импортируя объекты. Для каждого шага проверю plan на неожиданные изменения и replacements. Import связывает существующий объект с адресом Terraform, но не гарантирует, что написанная конфигурация полностью ему соответствует.",
+      "keyPoints": [
+        "Заморозить apply и проверить backend/workspace",
+        "Предпочесть проверенную резервную версию",
+        "Импортировать с проверкой каждого plan"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: Import resources",
+          "url": "https://developer.hashicorp.com/terraform/language/import"
+        }
+      ]
+    },
+    {
+      "id": "terraform-008",
+      "topic": "terraform",
+      "title": "Одинаковый код даёт разные планы",
+      "question": "На ноутбуке plan пустой, а в CI тот же commit предлагает изменения. Какие зависимости и окружение проверишь для воспроизводимого запуска?",
+      "answer": "Сверю версию Terraform, provider versions, backend/workspace, переменные, identity и доступ к данным. Проверю, закоммичен ли .terraform.lock.hcl и не выполняет ли CI init -upgrade. Lock-файл фиксирует выбор provider и checksums; remote module versions им не фиксируются.\n\nЗакреплю версии модулей и используемого runtime, согласую источники переменных и схему init. Для разных платформ подготовлю нужные provider checksums штатными средствами. В CI применяю проверенный сохранённый plan для того же состояния и окружения; устаревший план пересоздаю, а причины расхождений документирую.",
+      "keyPoints": [
+        "Сверить state, variables, identity и версии",
+        "Коммитить provider lock-файл",
+        "Отдельно закреплять remote modules"
+      ],
+      "sources": [
+        {
+          "title": "Terraform: Dependency Lock File",
+          "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+        }
+      ]
+    },
+    {
+      "id": "ansible-001",
+      "topic": "ansible",
+      "title": "Идемпотентность shell-задачи",
+      "question": "Роль каждый запуск показывает changed и перезапускает сервис, хотя настройки не менялись. Внутри используется shell для настройки приложения. Как исправишь поведение?",
+      "answer": "По возможности заменю shell на модуль, описывающий желаемое состояние: package, user, template, service или профильный модуль. Для необходимой команды проверю текущее состояние, применю creates/removes, если они действительно отражают результат, либо корректные changed_when и failed_when. changed_when: false меняет отчёт, но не делает повторную команду безопасной.\n\nПередавать аргументы лучше через command argv, если shell-возможности не нужны. Проверю два последовательных запуска и реальное состояние системы: второй не должен менять ресурсы или запускать handler. Отдельно проверю изменение входных параметров, чтобы обновление не пропускалось из-за слишком грубого marker-файла.",
+      "keyPoints": [
+        "Предпочитать state-aware modules",
+        "changed_when не предотвращает side effects",
+        "Проверить повторный запуск и изменение входов"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: command module",
+          "url": "https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-002",
+      "topic": "ansible",
+      "title": "Конфиг обновлён, handler не запустился",
+      "question": "Template успешно обновил конфигурацию и notify handler, но следующая задача завершилась ошибкой. Сервис продолжает использовать старые настройки. Почему и как управлять этим сценарием?",
+      "answer": "По умолчанию последующая ошибка на host может помешать запуску его уведомлённых handlers. force_handlers позволяет выполнить уведомлённые handlers даже после failed task, но не устраняет, например, потерю доступности host. Поэтому сначала определяю, безопасно ли активировать частично подготовленную конфигурацию.\n\nПроверю файл до замены через validate, объединю связанные изменения в контролируемый блок и выберу момент flush_handlers там, где нужна явная граница активации. При неудаче подготовлю rollback конфигурации. Успешный handler и post-check должны подтверждать рабочее состояние, а не только завершение команды reload.",
+      "keyPoints": [
+        "Понимать handlers при failed task",
+        "Использовать validate и осмысленный flush_handlers",
+        "Проверять безопасность частичной конфигурации"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Error handling",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_error_handling.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-003",
+      "topic": "ansible",
+      "title": "Rolling update группы серверов",
+      "question": "Нужно обновить 30 web-серверов за балансировщиком без заметного простоя. Как организуешь playbook, ограничишь масштаб ошибки и убедишься, что очередная партия готова?",
+      "answer": "Разделю обновление на партии через serial, начиная с canary. Для каждого host выведу его из балансировщика, дождусь draining, обновлю приложение, проверю локальную и внешнюю готовность и верну в пул. Размер партии выбираю по запасу мощности и допустимому числу недоступных узлов.\n\nНастрою остановку при превышении допустимых ошибок и post-check перед переходом дальше. forks ограничивает параллельные worker-процессы, но не заменяет serial как границу полного play по партии. Проверю поведение run_once при serial: задача может выполняться один раз на каждую партию, что важно для миграций.",
+      "keyPoints": [
+        "serial задаёт партии полного play",
+        "Draining и health checks до возврата в пул",
+        "Остановить rollout по сигналам деградации"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Execution strategies",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_strategies.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-004",
+      "topic": "ansible",
+      "title": "Можно ли доверять check mode",
+      "question": "ansible-playbook --check --diff прошёл успешно. Достаточно ли этого для безопасного production-запуска, если роль создаёт пользователя, скачивает файл и затем выполняет команду?",
+      "answer": "Check mode — симуляция, качество которой зависит от поддержки модулей и доступности входных данных. Задачи, зависящие от зарегистрированного результата невыполненного шага, могут вести себя иначе; произвольные команды часто пропускаются. Задача с check_mode: false может реально изменить систему даже в check-run.\n\nПроверю поддержку каждого значимого модуля, сделаю безопасный тест на представительном узле и подтвержу postconditions обычного запуска. Diff может раскрывать секреты, поэтому для чувствительных задач отключу его и ограничу вывод. Check mode полезен для review, но не моделирует все зависимости и аварийные сценарии.",
+      "keyPoints": [
+        "Проверить поддержку check mode у модулей",
+        "Учесть register и check_mode: false",
+        "Дополнить реальным тестом и защитой diff"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Check mode and diff mode",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbooks_checkmode.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-005",
+      "topic": "ansible",
+      "title": "Переменная подключения неожиданно переопределена",
+      "question": "Playbook запускается с -u deploy, но подключение всё равно идёт как root. Где будешь искать причину и как сделать конфигурацию предсказуемой?",
+      "answer": "Проверю ansible_user в inventory, group_vars/host_vars, play vars и extra vars, а также фактически загруженный ansible.cfg и environment. Connection variables имеют более высокий приоритет, чем обычная CLI-опция -u; -e задаёт extra variables и относится к другой категории приоритета.\n\nПосмотрю ansible-inventory --host и контролируемый verbose-вывод без секретов. Уберу конфликтующие источники, оставлю defaults роли для переопределяемых параметров и документирую environment-specific значения. Проверю итоговое подключение на одном узле, затем распространю изменение.",
+      "keyPoints": [
+        "Отличать CLI options от extra vars",
+        "Проверить connection variables и inventory",
+        "Сократить конфликтующие источники конфигурации"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Precedence rules",
+          "url": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/general_precedence.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-006",
+      "topic": "ansible",
+      "title": "Секреты Vault утекли в CI log",
+      "question": "Пароли лежат в зашифрованных Ansible Vault-файлах, но один оказался в выводе CI. Как это возможно и как исправить процесс?",
+      "answer": "Vault защищает содержимое при хранении; во время выполнения Ansible расшифровывает значения. Их могут вывести debug, аргументы команд, template diff или сторонний скрипт. Ограничу доступ к скомпрометированным логам, заменю секрет и проверю, где ещё он сохранился.\n\nДля чувствительных задач применю no_log и diff: false, уберу debug и передачу секретов через видимые command-line arguments. Vault password или доступ к secret manager храню отдельно от репозитория и выдаю только нужным jobs. Проверю реальный CI log тестовым значением: маскирование не заменяет контроля всех путей вывода.",
+      "keyPoints": [
+        "Vault защищает хранение, а не каждый runtime-output",
+        "no_log, diff: false и отсутствие debug секретов",
+        "Ротация и ограничение доступа к логам"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Logging output",
+          "url": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/logging.html"
+        },
+        {
+          "title": "Ansible: Encrypting content with Vault",
+          "url": "https://docs.ansible.com/projects/ansible/latest/vault_guide/vault_encrypting_content.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-007",
+      "topic": "ansible",
+      "title": "Гонка при delegate_to",
+      "question": "Все hosts через delegate_to: localhost добавляют строки в один файл. Иногда часть строк исчезает. Почему делегирование не решает проблему и как исправишь задачу?",
+      "answer": "Delegate_to меняет место выполнения, но сохраняет параллелизм между исходными hosts. Несколько forks могут одновременно прочитать и перезаписать один файл. Проверю, какие variables берутся из контекста delegated host, и явно использую hostvars, когда нужны данные исходного inventory_hostname.\n\nПредпочту один template, построенный по всем нужным hosts. Если нужны отдельные операции, выполню их через run_once с loop или ограничу конкурентность throttle: 1. Учту serial, чтобы общий файл не перезаписывался неполными данными каждой партии. Проверю полноту и устойчивость результата при повторном запуске.",
+      "keyPoints": [
+        "delegate_to не сериализует выполнение",
+        "Один template или контролируемая последовательность",
+        "Учитывать контекст variables и serial"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Delegation",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_delegation.html"
+        }
+      ]
+    },
+    {
+      "id": "ansible-008",
+      "topic": "ansible",
+      "title": "Rollback через block и rescue",
+      "question": "После изменения конфигурации health check провалился. Нужно вернуть предыдущий файл, перезапустить сервис и остановить rollout. Как организовать block/rescue/always и какие у них ограничения?",
+      "answer": "В block сохраню пригодную для восстановления версию, применю и активирую изменение, затем проверю сервис. В rescue восстановлю конфигурацию, выполню нужный restart/reload и проверю восстановление; затем явно завершу запуск ошибкой, если rollout должен остановиться. Успешный rescue иначе может считаться обработанным сбоем и позволить play продолжиться.\n\nAlways использую для допустимой очистки и фиксации результата. Это не транзакция: unreachable host и ошибки определения задачи не обеспечивают обычный путь rescue/always. Поэтому отдельно нужен план восстановления при потере соединения и недоступности управляющего узла.",
+      "keyPoints": [
+        "Явные backup, post-check и rollback",
+        "После rescue сохранить нужную семантику failure",
+        "Учитывать unreachable и отсутствие транзакционности"
+      ],
+      "sources": [
+        {
+          "title": "Ansible: Blocks",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_blocks.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-001",
+      "topic": "aws",
+      "title": "Private subnet не выходит в интернет",
+      "question": "EC2 в private subnet не скачивает пакеты по HTTPS. DNS работает, входящих подключений из интернета быть не должно. Как проверишь сетевой путь?",
+      "answer": "Проверю route table именно этой subnet: для IPv4 интернет-egress обычно нужен маршрут через доступный NAT gateway. У публичного NAT проверю public subnet, маршрут к internet gateway и адрес. Затем проверю outbound security group, оба направления NACL, метрики NAT и VPC Flow Logs.\n\nРазделю отказ соединения и ошибку TLS/HTTP; сравню с узлами в других AZ. Для устойчивости оценю NAT по AZ, ёмкость и отказные зависимости. Для доступа к поддерживаемым AWS-сервисам можно использовать VPC endpoints с отдельной проверкой policy и DNS. Публичный IP приложению для такого egress не требуется.",
+      "keyPoints": [
+        "Проследить route tables до NAT и IGW",
+        "Проверить SG, NACL и Flow Logs",
+        "Учесть AZ и VPC endpoints"
+      ],
+      "sources": [
+        {
+          "title": "AWS: VPC with private subnets and NAT",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-002",
+      "topic": "aws",
+      "title": "Security group разрешает, соединение не работает",
+      "question": "На EC2 разрешён входящий TCP/443 в security group, но клиент получает timeout. Выяснилось, что изменили NACL. Чем различаются эти механизмы и где искать ошибку?",
+      "answer": "Security group работает у сетевого интерфейса, использует разрешающие правила и отслеживает состояние соединений. NACL применяется на границе subnet, поддерживает allow/deny и не хранит состояние. Поэтому в NACL нужно разрешить как запрос, так и обратный трафик, включая подходящие ephemeral ports.\n\nПроверю порядок правил NACL и первое совпадение, реальные source/destination CIDR и оба направления. Дополнительно сверю маршруты, listener и host firewall. Flow Logs и packet capture помогут определить, где пропадает трафик. Автоматическое открытие всех портов скроет ошибку и увеличит область доступа.",
+      "keyPoints": [
+        "SG stateful, NACL stateless",
+        "Обратный трафик и ephemeral ports",
+        "Проверить порядок и первое совпадение NACL"
+      ],
+      "sources": [
+        {
+          "title": "AWS: Network access control lists",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-003",
+      "topic": "aws",
+      "title": "AccessDenied при наличии Allow",
+      "question": "У роли есть Allow для нужного S3 action, но запрос завершается AccessDenied. Какие уровни авторизации проверишь и почему добавление ещё одного Allow может не помочь?",
+      "answer": "Подтвержу реальный principal через sts get-caller-identity, конкретный action, resource ARN и request context. Проверю identity и bucket policies, session policy, permissions boundary, SCP и endpoint policy; для SSE-KMS отдельно проверю KMS-доступ. Явный Deny имеет приоритет над разрешением.\n\nГраницы и организационные policies ограничивают доступ, но сами не выдают его. Для cross-account проверю обе стороны доверия и правила ресурса. Использую доступные CloudTrail/error details и policy simulation, понимая их покрытие. Исправлю конкретную недостающую или запрещающую часть, затем проверю положительный и отрицательный сценарии.",
+      "keyPoints": [
+        "Установить фактический principal и ARN",
+        "Проверить Deny, boundaries, SCP и resource policy",
+        "Не расширять права до выяснения причины"
+      ],
+      "sources": [
+        {
+          "title": "AWS IAM: Policy evaluation logic",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-004",
+      "topic": "aws",
+      "title": "Удалён объект в versioned S3 bucket",
+      "question": "В S3 bucket включён Versioning. Скрипт случайно удалил важный объект, и обычный GET его больше не находит. Как восстановить файл и какие риски Versioning не закрывает?",
+      "answer": "Проверю список версий и delete markers. Обычный DELETE в versioned bucket обычно создаёт текущий delete marker, сохраняя предыдущие версии. Можно убрать нужный marker либо восстановить требуемую версию как новую текущую, предварительно сверив содержимое и права. Удаление конкретной версии — другой сценарий.\n\nПроверю lifecycle для noncurrent versions и права на DeleteObjectVersion: версии могут быть окончательно удалены. Versioning требует места и не заменяет изоляцию backup, контроль привилегий и проверку восстановления. Для требований неизменяемости отдельно проектируются retention/Object Lock и организационные меры.",
+      "keyPoints": [
+        "Найти версии и delete marker",
+        "Различать DELETE и удаление versionId",
+        "Проверить lifecycle, права и восстановление"
+      ],
+      "sources": [
+        {
+          "title": "AWS S3: Versioning",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-005",
+      "topic": "aws",
+      "title": "Multi-AZ и read replica решают разные задачи",
+      "question": "Команда включила RDS Multi-AZ DB instance с одной standby и ожидает разгрузить чтение на standby. Почему это не сработает и как выбрать нужную схему?",
+      "answer": "У Multi-AZ DB instance с одной standby синхронная реплика в другой AZ предназначена для высокой доступности и failover; чтение на неё не направляется. Для read scaling нужны поддерживаемые read replicas или другая подходящая топология, например Multi-AZ DB cluster с доступными reader instances.\n\nВыбор зависит от требований к RPO/RTO, lag, read-after-write consistency и стоимости. Проверю переподключение приложения после failover, DNS caching и пул соединений. Multi-AZ не отменяет backups: логическая ошибка или удаление данных может затронуть и реплику, поэтому восстановление тестируется отдельно.",
+      "keyPoints": [
+        "Уточнить тип RDS deployment",
+        "Single standby не обслуживает чтение",
+        "Проверить lag, failover и отдельный backup"
+      ],
+      "sources": [
+        {
+          "title": "AWS RDS: Multi-AZ DB instance deployments",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-006",
+      "topic": "aws",
+      "title": "Credentials для приложения на EC2",
+      "question": "На EC2 разложены одинаковые долгоживущие AWS access keys. Нужно дать приложению доступ только к одному S3 prefix и сделать ротацию управляемой. Как изменишь схему?",
+      "answer": "Назначу EC2 instance profile с IAM role и минимальными разрешениями на нужные actions и ресурсы. Приложение будет получать временные credentials через стандартный AWS SDK credential provider. Проверю, что старые environment variables или credential files не перекрывают выбранный механизм.\n\nОграничу права на передачу и назначение роли, защищу доступ к metadata и разделю workloads с разным уровнем доверия. После проверки нового пути отзову прежние keys и проанализирую их использование. Instance role доступна в контексте машины, поэтому для нескольких недоверенных приложений может потребоваться более тонкая изоляция identity.",
+      "keyPoints": [
+        "Instance profile и временные credentials",
+        "Least privilege для actions и prefix",
+        "Удалить старые ключи и проверить provider chain"
+      ],
+      "sources": [
+        {
+          "title": "AWS EC2: IAM roles",
+          "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-007",
+      "topic": "aws",
+      "title": "Scale-in обрывает длительные задачи",
+      "question": "Auto Scaling уменьшает группу EC2 workers, и незавершённые задачи теряются. Как организуешь безопасное завершение и почему одного lifecycle hook недостаточно?",
+      "answer": "Приложение должно прекращать получение новых задач, завершать или checkpoint-ить текущие и подтверждать сообщение только после надёжного результата. Lifecycle hook даёт ограниченное окно перед завершением instance; обработчик должен контролировать timeout, отправлять heartbeat при необходимости и завершать lifecycle action.\n\nДополнительно оценю scale-in protection для занятых workers и корректную обработку redelivery. Ни hook, ни protection не превращают instance в бессмертный: возможны аварии и другие причины завершения. Поэтому операции должны выдерживать повтор, а состояние задач храниться вне локального диска и подтверждаться устойчиво.",
+      "keyPoints": [
+        "Draining и checkpoint в приложении",
+        "Lifecycle hook имеет ограниченное время",
+        "Идемпотентность и redelivery при аварии"
+      ],
+      "sources": [
+        {
+          "title": "AWS Auto Scaling: Lifecycle hooks",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+        }
+      ]
+    },
+    {
+      "id": "aws-008",
+      "topic": "aws",
+      "title": "Выбор стратегии disaster recovery",
+      "question": "Для сервиса заявлены RPO 15 минут и RTO 1 час при потере региона. Команда предлагает только ежедневные snapshots. Как оценишь предложение и спроектируешь проверку?",
+      "answer": "Ежедневная копия не обеспечивает RPO 15 минут без дополнительной репликации или журналирования. Разложу восстановление на данные, сеть, IAM, секреты, образы, DNS и зависимости; проверю доступность всего этого при отказе основного региона. RTO включает обнаружение, решение, provisioning, restore и проверку готовности.\n\nСравню backup/restore, pilot light и warm standby по измеримым RPO/RTO и стоимости. Организую регулярное изолированное восстановление с фиксацией времени и последнего восстановленного события, включая проверки согласованности и failback. Репликация требует отдельной защиты от логической порчи и удаления данных.",
+      "keyPoints": [
+        "Сопоставить частоту защиты с RPO",
+        "Измерить полный путь до рабочего сервиса",
+        "Тестировать региональный отказ и failback"
+      ],
+      "sources": [
+        {
+          "title": "AWS: Disaster recovery options",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        }
+      ]
+    },
+    {
+      "id": "containers-001",
+      "topic": "containers",
+      "title": "Секрет в Docker build",
+      "question": "Для скачивания приватного пакета Dockerfile принимает токен через ARG, записывает его в файл и удаляет следующим RUN. Почему это опасно и как организовать сборку?",
+      "answer": "Удаление в следующем слое не стирает содержимое предыдущих слоёв; build args и metadata тоже могут раскрыть секрет. Передам credential через BuildKit secret mount или SSH mount только в нужный RUN. Команда не должна выводить секрет, копировать его в артефакт или сохранять в cache.\n\nИспользую multi-stage для минимального runtime image и ограниченный build context, но не считаю их заменой безопасной передаче secrets. Проверю image history, экспортированные layers, логи и артефакты. Если токен уже попал в опубликованный образ или cache, заменю его и ограничу доступ к загрязнённым артефактам.",
+      "keyPoints": [
+        "Удаление слоя не стирает предыдущий слой",
+        "BuildKit secret/SSH mounts",
+        "Проверить outputs и ротировать утёкший токен"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Build secrets",
+          "url": "https://docs.docker.com/build/building/secrets/"
+        }
+      ]
+    },
+    {
+      "id": "containers-002",
+      "topic": "containers",
+      "title": "Обновление образа и cache",
+      "question": "Повторная сборка Dockerfile через неделю получила те же пакеты, а сборка на чистом runner — другие. Как добиться управляемого обновления и воспроизводимости?",
+      "answer": "Разделю cache и фиксацию входов. RUN с установкой пакетов может использовать старый слой, а плавающий tag базового image или неприкреплённые зависимости меняют результат чистой сборки. Зафиксирую digest базы, lock-файлы и необходимые версии зависимостей; учту доступность package repositories.\n\nДля обновлений заведу отдельный контролируемый процесс с пересборкой, тестами и проверкой уязвимостей. --no-cache не фиксирует версии, а pinning без обновлений оставляет старые исправления безопасности. Порядок Dockerfile оптимизирую так, чтобы редко меняющиеся зависимости предшествовали коду приложения.",
+      "keyPoints": [
+        "Различать cache и pinned inputs",
+        "Digest, lock-файлы и контролируемые версии",
+        "Организовать отдельный процесс обновлений"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Building best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "title": "Docker: Build cache invalidation",
+          "url": "https://docs.docker.com/build/cache/invalidation/"
+        }
+      ]
+    },
+    {
+      "id": "containers-003",
+      "topic": "containers",
+      "title": "docker stop ждёт timeout и убивает процесс",
+      "question": "Приложение корректно обрабатывает SIGTERM при обычном запуске, но контейнер при docker stop ждёт timeout и завершается принудительно. Что проверишь в entrypoint?",
+      "answer": "Посмотрю дерево процессов и PID 1. Shell-форма ENTRYPOINT или wrapper, который запускает приложение дочерним процессом без exec, может не передавать сигнал дальше. Предпочту exec-форму ENTRYPOINT и завершу wrapper через exec, если дополнительные процессы не нужны.\n\nПроверю выбранный stop signal, обработчик приложения и время завершения запросов. Если процесс порождает детей, обеспечу reap и корректное forwarding через приложение или минимальный init. Под нагрузкой проверю получение SIGTERM, draining и exit status до истечения stop timeout; увеличение timeout не исправляет потерянный сигнал.",
+      "keyPoints": [
+        "Проверить PID 1 и shell wrapper",
+        "Exec-форма и передача сигналов",
+        "Проверить reap и завершение под нагрузкой"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Dockerfile reference — ENTRYPOINT",
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        }
+      ]
+    },
+    {
+      "id": "containers-004",
+      "topic": "containers",
+      "title": "Доступ к Docker socket из CI",
+      "question": "CI job запускается от non-root внутри контейнера, но в него примонтирован /var/run/docker.sock. Можно ли считать job изолированным от хоста?",
+      "answer": "Доступ к rootful Docker daemon позволяет создавать контейнеры с опасными mounts и привилегиями, поэтому non-root UID внутри job не обеспечивает границу безопасности. Проверю владельца socket, права, runner isolation и какие изменения/PR могут выполняться в таком контексте.\n\nРазделю доверенные и недоверенные jobs, использую временные изолированные runners или подходящий rootless builder с оценкой его ограничений. У приложений удалю ненужные capabilities, privileged и host mounts. Для недоверенного кода выберу явную границу изоляции и минимальные credentials; контейнеры разделяют ядро хоста.",
+      "keyPoints": [
+        "Docker socket даёт управление daemon",
+        "Non-root недостаточно при опасных mounts",
+        "Изолировать runners и уменьшить привилегии"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Engine security",
+          "url": "https://docs.docker.com/engine/security/"
+        }
+      ]
+    },
+    {
+      "id": "containers-005",
+      "topic": "containers",
+      "title": "CPU throttling при свободном хосте",
+      "question": "Контейнер с лимитом 0.5 CPU имеет высокую p99 latency, хотя хост почти свободен. Как проверишь влияние quota и чем quota отличается от CPU shares?",
+      "answer": "Сопоставлю latency с cgroup cpu.stat, throttled time/periods и фактической конфигурацией. CPU quota ограничивает доступное время за период и может задерживать burst даже при свободных ядрах. Среднее потребление за минуту может скрывать короткие пики.\n\nCPU shares/weight задают относительный приоритет при конкуренции, а quota — верхнюю границу. Под контролируемой нагрузкой сравню поведение при увеличенном лимите, сохраняя требования изоляции и запас хоста. Проверю также число workers и реальные bottlenecks; свободный CPU не исключает задержку БД, locks или I/O.",
+      "keyPoints": [
+        "Проверить cgroup throttling и bursts",
+        "Quota — потолок, weight — доля при конкуренции",
+        "Подтвердить гипотезу нагрузочным сравнением"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Resource constraints",
+          "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+        }
+      ]
+    },
+    {
+      "id": "containers-006",
+      "topic": "containers",
+      "title": "Резервная копия контейнерной БД",
+      "question": "База работает в Docker с named volume. Коллега считает docker commit контейнера достаточной резервной копией. Как исправишь процедуру и проверишь восстановление?",
+      "answer": "Данные volume живут отдельно от writable layer контейнера и требуют собственного backup. Выберу поддерживаемый БД логический или физический backup; простое копирование работающего каталога может дать несогласованное состояние. При snapshot обеспечу требования БД к согласованности и журналам.\n\nСохраню конфигурацию запуска, версию образа, ключи и параметры доступа отдельно от данных. Восстановлю копию в изолированный новый volume и проверю запуск, целостность и прикладные запросы. Named volume переживает обычное удаление контейнера, но это не защита от удаления volume, сбоя диска или ошибочной миграции.",
+      "keyPoints": [
+        "Volume не входит в образ контейнера",
+        "Использовать согласованный backup БД",
+        "Проверять restore в отдельный volume"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Volumes",
+          "url": "https://docs.docker.com/engine/storage/volumes/"
+        },
+        {
+          "title": "Docker: container commit",
+          "url": "https://docs.docker.com/reference/cli/docker/container/commit/"
+        }
+      ]
+    },
+    {
+      "id": "containers-007",
+      "topic": "containers",
+      "title": "Exec format error на ARM",
+      "question": "Образ работает на amd64 runner, но на ARM-узле завершается с exec format error. Как разберёшь причину и организуешь поддержку обеих архитектур?",
+      "answer": "Проверю manifest list и выбранный platform image, архитектуру executable, shebang и формат entrypoint. Контейнеризация не делает бинарники независимыми от CPU; кроме несовместимой архитектуры похожий сбой может дать некорректный script entrypoint.\n\nСоберу linux/amd64 и linux/arm64 через native builders, cross-compilation или эмуляцию с пониманием её стоимости. Проверю платформенные зависимости и скопированные артефакты, опубликую общий index и протестирую каждую платформу. Метка platform должна соответствовать содержимому; переименование metadata не превращает amd64-бинарник в arm64.",
+      "keyPoints": [
+        "Проверить manifest и фактический binary",
+        "Выбрать native, cross-build или emulation",
+        "Тестировать обе архитектуры отдельно"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Multi-platform builds",
+          "url": "https://docs.docker.com/build/building/multi-platform/"
+        }
+      ]
+    },
+    {
+      "id": "containers-008",
+      "topic": "containers",
+      "title": "Почему localhost не ведёт в соседний контейнер",
+      "question": "API и PostgreSQL запущены в разных Docker-контейнерах. API подключается к localhost:5432 и получает Connection refused. Как настроишь связь и публикацию портов?",
+      "answer": "При отдельных network namespaces localhost указывает на сам API-контейнер. Подключу оба сервиса к подходящей user-defined network и обращусь к БД по её service/container DNS name и внутреннему порту. Проверю listener БД, credentials и firewall; published host port нужен для обращения через хост, а не для обычного обмена в этой сети.\n\nНе буду фиксировать динамический IP контейнера. Проверю readiness и повторное подключение после пересоздания БД: порядок запуска не гарантирует её готовность. Доступ к порту БД снаружи открою только если он действительно нужен и на ограниченном интерфейсе.",
+      "keyPoints": [
+        "Localhost принадлежит network namespace",
+        "Service DNS и внутренний порт",
+        "Readiness и reconnect после пересоздания"
+      ],
+      "sources": [
+        {
+          "title": "Docker: Networking overview",
+          "url": "https://docs.docker.com/engine/network/"
+        }
+      ]
+    },
+    {
+      "id": "networking-001",
+      "topic": "networking",
+      "title": "Где теряется время HTTP-запроса",
+      "question": "Пользователь говорит, что API отвечает за пять секунд, но application log показывает обработку за 100 мс. Как разделишь DNS, установление соединения, TLS и ожидание ответа?",
+      "answer": "Из клиентского сетевого контекста измерю curl --write-out с time_namelookup, time_connect, time_appconnect, time_starttransfer и time_total. Эти значения накопительные: для длительности отдельных фаз нужны разности с учётом redirects и переиспользования соединения. Сравню IPv4/IPv6 и разные точки доступа.\n\nСопоставлю request ID с proxy и application logs, очередью соединений и tracing. Высокий TTFB включает время до приложения и не равен только handler duration. Для подозрительной фазы использую DNS-запросы, TLS diagnostics или packet capture. Проверю также клиентскую очередь и retries, которые серверный log одной попытки не показывает.",
+      "keyPoints": [
+        "Измерить накопительные timings и разности",
+        "Коррелировать один запрос между слоями",
+        "Учитывать redirects, pooling и retries"
+      ],
+      "sources": [
+        {
+          "title": "curl: Manual — write-out timings",
+          "url": "https://curl.se/docs/manpage.html"
+        }
+      ]
+    },
+    {
+      "id": "networking-002",
+      "topic": "networking",
+      "title": "TLS работает в браузере, но не в сервисе",
+      "question": "Браузер открывает HTTPS, а приложение получает certificate verify failed. На одном IP размещено несколько сайтов. Как проверишь цепочку, имя и доверие?",
+      "answer": "Проверю соединение с нужным SNI: openssl s_client -connect host:443 -servername host -showcerts, добавив проверку hostname и verify_return_error. Сверю SAN, срок действия, серверную цепочку intermediates и trust store конкретного runtime. Браузер и приложение могут использовать разные CA-наборы.\n\nПроверю proxy/TLS interception и правильность hostname. SNI выбирает виртуальный сервер, а проверка имени подтверждает, что сертификат подходит адресу; это разные функции. Исправлю chain на сервере либо доверенный CA в клиенте по принятой модели доверия. Отключение verify не является исправлением доверия.",
+      "keyPoints": [
+        "SNI и hostname verification — разные проверки",
+        "Сверить chain и trust store runtime",
+        "Устранить причину без отключения TLS verification"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL: s_client",
+          "url": "https://docs.openssl.org/master/man1/openssl-s_client/"
+        }
+      ]
+    },
+    {
+      "id": "networking-003",
+      "topic": "networking",
+      "title": "DNS-запись создана, но остаётся NXDOMAIN",
+      "question": "Новую запись DNS уже видно на authoritative server, однако часть клиентов ещё получает NXDOMAIN. Как объяснишь ситуацию и проверишь, где находится устаревший ответ?",
+      "answer": "DNS кэширует и отрицательные ответы. Сравню запросы к authoritative servers, используемому recursive resolver и локальному resolver клиента; проверю QNAME, тип записи, search domains и split DNS. Для negative caching TTL определяется SOA, поэтому создание записи не мгновенно отменяет уже закэшированный NXDOMAIN.\n\nЗафиксирую оставшийся TTL и область проблемы. При необходимости очищу только контролируемый кэш либо дождусь истечения; внешние кэши централизованно не сбросить. Для плановых переключений заранее уменьшаю подходящие TTL и учитываю application-level cache. Отдельно различаю NXDOMAIN и отсутствие конкретного типа записи.",
+      "keyPoints": [
+        "Проверить negative caching по SOA",
+        "Сравнить authoritative, recursive и локальный resolver",
+        "Различать NXDOMAIN, NODATA и split DNS"
+      ],
+      "sources": [
+        {
+          "title": "RFC 2308: Negative Caching of DNS Queries",
+          "url": "https://www.rfc-editor.org/rfc/rfc2308"
+        }
+      ]
+    },
+    {
+      "id": "networking-004",
+      "topic": "networking",
+      "title": "Маленькие пакеты проходят, большие зависают",
+      "question": "Через VPN ping и TCP handshake проходят, но скачивание файла или TLS handshake с большой цепочкой зависает. Какие признаки указывают на проблему MTU?",
+      "answer": "Проверю MTU интерфейсов и туннеля, overhead инкапсуляции, retransmissions и сообщения ICMP о слишком большом пакете. Для IPv4 протестирую ограниченные размеры с DF и сопоставлю packet captures с обеих сторон; успешный маленький ping не доказывает проходимость больших пакетов.\n\nПри PMTU black hole отправитель может не получать сообщение о необходимости уменьшить размер. Исправлю MTU и прохождение нужного ICMP; TCP MSS clamping рассмотрю как обоснованную меру на туннельной границе. Для IPv6 учитываю отдельный механизм Packet Too Big. После изменения проверю реальные большие передачи в обоих направлениях.",
+      "keyPoints": [
+        "Проверить tunnel overhead и retransmissions",
+        "Учитывать PMTU и ICMP feedback",
+        "Подтвердить исправление большими передачами"
+      ],
+      "sources": [
+        {
+          "title": "RFC 1191: Path MTU discovery",
+          "url": "https://www.rfc-editor.org/rfc/rfc1191"
+        }
+      ]
+    },
+    {
+      "id": "networking-005",
+      "topic": "networking",
+      "title": "TIME_WAIT и CLOSE_WAIT",
+      "question": "После пика трафика много TCP-соединений в TIME_WAIT, а у одного процесса растёт CLOSE_WAIT. Одинаковые ли это проблемы и что будешь проверять?",
+      "answer": "TIME_WAIT — нормальная часть завершения TCP, защищающая от запоздалых сегментов и позволяющая повторить финальный ACK. Его количество оцениваю вместе со скоростью создания соединений, доступными портами и реальными ошибками. CLOSE_WAIT означает, что peer завершил отправку, а локальное приложение ещё не закрыло свою сторону.\n\nДля устойчивого роста CLOSE_WAIT найду владельца через ss -tanp и проверю закрытие сокетов, exceptions и connection pool. Для большого connection churn оценю keep-alive и pooling. Системные timeouts меняю после понимания состояния: они не исправляют утечку закрытия в приложении.",
+      "keyPoints": [
+        "TIME_WAIT может быть нормальным",
+        "CLOSE_WAIT требует внимания к локальному приложению",
+        "Проверить порты, churn и pooling"
+      ],
+      "sources": [
+        {
+          "title": "RFC 9293: Transmission Control Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293"
+        }
+      ]
+    },
+    {
+      "id": "networking-006",
+      "topic": "networking",
+      "title": "Retries усилили отказ зависимости",
+      "question": "При росте latency downstream все сервисы начали делать по три retries, и нагрузка увеличилась в несколько раз. Как спроектируешь политику повторов?",
+      "answer": "Задам общий deadline операции и ограниченные connect/read timeouts, согласованные по цепочке. Повтор допустим только для определённых временных ошибок и безопасной семантики; timeout не доказывает, что сервер не выполнил действие. Для операций с побочными эффектами нужны idempotency keys или другой механизм дедупликации.\n\nСосредоточу retries на выбранном уровне, ограничу число и общий бюджет, добавлю exponential backoff с jitter. Учту Retry-After и нагрузку на восстановление. Проверю cancellation и overload protection; независимые повторы на каждом уровне могут перемножать число попыток.",
+      "keyPoints": [
+        "Общий deadline и ограниченный retry budget",
+        "Идемпотентность при неизвестном результате",
+        "Backoff с jitter и один ответственный уровень"
+      ],
+      "sources": [
+        {
+          "title": "AWS Builders Library: Timeouts, retries, and backoff",
+          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        }
+      ]
+    },
+    {
+      "id": "networking-007",
+      "topic": "networking",
+      "title": "504 на долгом запросе через proxy",
+      "question": "Операция занимает 90 секунд. Напрямую backend отвечает, а через nginx клиент получает 504 примерно через минуту. Что проверишь до увеличения timeout?",
+      "answer": "По error/access logs установлю, какой hop и какая фаза истекли: connect, отправка запроса или чтение upstream. Сопоставлю timeouts клиента, load balancer, ingress и backend. В nginx proxy_read_timeout ограничивает промежуток между чтениями, а не суммарную продолжительность всего ответа.\n\nПроверю, продолжает ли backend работу после отказа клиента и безопасен ли повтор. Если длительность ожидаема, согласованно настрою лимиты и ресурсы; для долгой операции рассмотрю асинхронную задачу с job ID. Если это деградация, увеличение timeout лишь удержит больше соединений и может усилить очередь.",
+      "keyPoints": [
+        "Найти hop и фазу timeout по logs",
+        "Понимать семантику proxy_read_timeout",
+        "Согласовать limits и обработку долгой операции"
+      ],
+      "sources": [
+        {
+          "title": "nginx: HTTP proxy module",
+          "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+        }
+      ]
+    },
+    {
+      "id": "networking-008",
+      "topic": "networking",
+      "title": "Переполнение conntrack",
+      "question": "На Linux-шлюзе новые соединения периодически не устанавливаются, а существующие продолжают работать. В kernel log есть conntrack table full. Как восстановить работу и предотвратить повтор?",
+      "answer": "Сопоставлю nf_conntrack_count с nf_conntrack_max, статистику drops и распределение состояний/источников. Проверю connection churn, timeouts, NAT port capacity и аномальный трафик; таблица conntrack и набор доступных NAT-портов — разные ограничения. Массовая очистка таблицы оборвёт отслеживаемые соединения.\n\nУменьшу источник избыточных соединений, настрою pooling и при необходимости распределю нагрузку. Увеличение max/hashes требует оценки памяти и поведения ядра; timeouts сокращаю только для понятных состояний. Добавлю мониторинг заполнения, скорости создания и ошибок новых соединений, затем проверю под воспроизводимой нагрузкой.",
+      "keyPoints": [
+        "Проверить count, max и drops",
+        "Различать conntrack и NAT port exhaustion",
+        "Устранить churn и оценить память перед tuning"
+      ],
+      "sources": [
+        {
+          "title": "Linux kernel: Conntrack sysctl variables",
+          "url": "https://docs.kernel.org/networking/nf_conntrack-sysctl.html"
+        }
+      ]
+    },
+    {
+      "id": "cicd-001",
+      "topic": "cicd",
+      "title": "Один артефакт для staging и production",
+      "question": "После успешного staging pipeline заново собирает приложение для production из того же commit. Почему результат может отличаться и как организовать promotion?",
+      "answer": "Один commit не фиксирует все внешние зависимости: base tags, package repositories, toolchain и build-time параметры могут измениться. Соберу артефакт один раз, сохраню его в registry/storage и проведу тесты над конкретным digest/checksum. В production продвигаю именно этот идентификатор.\n\nEnvironment-specific конфигурацию передам отдельно, сохраняя совместимость. Зафиксирую provenance, результаты проверок, retention и права на замену артефактов. Проверю digest до deploy и доступность предыдущей версии для rollback. Секреты и данные окружения не должны случайно входить в переносимый артефакт.",
+      "keyPoints": [
+        "Build once, promote по digest/checksum",
+        "Отделить runtime configuration",
+        "Проверить provenance, retention и rollback"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: Store and share data",
+          "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data"
+        }
+      ]
+    },
+    {
+      "id": "cicd-002",
+      "topic": "cicd",
+      "title": "OIDC вместо облачного ключа в CI",
+      "question": "Нужно убрать долгоживущий AWS key из GitHub Actions и разрешить production deploy только доверенному workflow. Как работает схема через OIDC и где главная граница доверия?",
+      "answer": "Workflow получает короткоживущий OIDC token и обменивает его у облачного provider на временные credentials роли. На стороне provider настрою trust policy с проверкой issuer, audience и конкретных разрешённых claims: репозитория, ref/environment и при необходимости workflow identity. Фактический формат claims сверяю для данного репозитория.\n\nРазрешение id-token: write выдаю только нужному job, облачной роли — минимальные actions. Добавлю защищённый environment и условия запуска. Сам факт использования OIDC не ограничивает доступ: слишком широкая trust policy выдаст credentials неподходящему workflow.",
+      "keyPoints": [
+        "Короткоживущий token обменивается на роль",
+        "Ограничить audience и subject/claims",
+        "Минимальные job permissions и cloud permissions"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: OIDC in cloud providers",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers"
+        }
+      ]
+    },
+    {
+      "id": "cicd-003",
+      "topic": "cicd",
+      "title": "Недоверенный текст внутри shell step",
+      "question": "Workflow вставляет title pull request прямо в run-скрипт через expression и печатает его. Чем это опасно и как передавать такой текст безопасно?",
+      "answer": "Значение PR title контролирует внешний автор; прямая подстановка в генерируемый shell-скрипт может изменить его синтаксис и выполнить команду. Передам значение через промежуточную environment variable и буду использовать её как данные с корректным quoting, либо аргументом action, который не генерирует shell-код.\n\nПроверю другие недоверенные поля, eval и вызовы shell. Ограничу GITHUB_TOKEN permissions и доступ к secrets для PR jobs. Подключённые actions закреплю проверенными commit SHA и проверю их источник: безопасная обработка одной строки не защищает весь supply chain.",
+      "keyPoints": [
+        "PR metadata — недоверенные данные",
+        "Не превращать данные в shell source",
+        "Минимальные permissions и проверенные actions"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: Secure use reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+        }
+      ]
+    },
+    {
+      "id": "cicd-004",
+      "topic": "cicd",
+      "title": "Rollback приложения после миграции БД",
+      "question": "Релиз удаляет старый столбец БД, а новый код содержит критическую ошибку. Можно ли просто откатить image и как спроектировать будущие изменения схемы?",
+      "answer": "Старый код может требовать удалённый столбец, поэтому rollback image не гарантирует восстановление. Проверю совместимость схемы и сохранность данных; выберу проверенный forward fix либо отдельную процедуру восстановления. Backup не означает мгновенный rollback без потери новых записей.\n\nДля следующих релизов разделю expand и contract: сначала совместимо добавлю структуру, обновлю код и перенесу данные с контролем нагрузки, затем удалю старую часть после окна совместимости. Проверю совместную работу старой и новой версии во время rollout, блокировки DDL, длительность backfill и план возврата.",
+      "keyPoints": [
+        "Приложение и схема должны быть совместимы",
+        "Expand/contract в несколько этапов",
+        "Проверять DDL locks, backfill и окно rollback"
+      ],
+      "sources": [
+        {
+          "title": "GitLab: Avoiding downtime in database migrations",
+          "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/"
+        }
+      ]
+    },
+    {
+      "id": "cicd-005",
+      "topic": "cicd",
+      "title": "Два deploy одновременно",
+      "question": "Два merge в main запустили deploy. Более старый pipeline завершился позже и вернул старую версию в production. Как исключить гонку?",
+      "answer": "Введу общую concurrency group/lock для конкретного environment во всех путях deploy. Проверю версию, которую job собирается активировать, и правило обработки устаревших запусков. Независимые тесты могут идти параллельно, но смена production state должна иметь управляемый порядок.\n\nПолитику cancellation выберу по операции: отмена теста обычно безопасна, прерывание apply или миграции может оставить частичное состояние. Concurrency сама не гарантирует желаемую семантику очереди — её нужно проверить для используемой платформы. Deploy сделаю повторяемым с фиксацией фактической версии и post-check.",
+      "keyPoints": [
+        "Один lock на environment для всех deploy",
+        "Не активировать устаревший артефакт",
+        "Учитывать частичные изменения при cancellation"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: Workflow concurrency",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+        }
+      ]
+    },
+    {
+      "id": "cicd-006",
+      "topic": "cicd",
+      "title": "Self-hosted runner для внешних PR",
+      "question": "На одном self-hosted runner выполняются проверки внешних PR и production deploy. Секреты выдаются только deploy job. Какие риски остаются?",
+      "answer": "Недоверенный PR выполняет код на runner и может изменить окружение, оставить процесс или перехватить данные будущего job. Отсутствие secrets в текущей задаче не исключает доступ к файлам, внутренней сети или metadata.\n\nРазделю trust domains и production runners, использую чистые одноразовые окружения с минимальным сетевым доступом. Проверю очистку cache/artifacts и отсутствие общих credentials. Защита environment и review дополняют изоляцию, но не устраняют уже скомпрометированный host. После подозрения runner пересоздаётся из доверенного образа.",
+      "keyPoints": [
+        "Недоверенный job может оставить следы",
+        "Разделить доверие и сетевой доступ",
+        "Одноразовая чистая среда для каждого job"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: Self-hosted runners",
+          "url": "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners"
+        },
+        {
+          "title": "GitHub Actions: Secure use reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+        }
+      ]
+    },
+    {
+      "id": "cicd-007",
+      "topic": "cicd",
+      "title": "Flaky test тормозит релизы",
+      "question": "Интеграционный тест падает примерно в 5% запусков и почти всегда проходит после retry. Команда хочет просто повторять весь pipeline до успеха. Как поступишь?",
+      "answer": "Сохраню данные неудачной попытки: seed, порядок тестов, версии, время, logs и состояние зависимостей. Проверю изоляцию, shared state, гонки, clock/timeouts и очистку данных. Повторный успех не доказывает отсутствие регрессии, а безусловные retries скрывают частоту проблемы.\n\nЕсли нужна временная quarantine, назначу владельца, срок и отдельный наблюдаемый запуск; критичную проверку заменю надёжным сигналом. Исправление проверю на исходном условии воспроизведения, в параллельном запуске и с разным порядком. Уменьшение числа ложных падений должно сохранять способность обнаруживать настоящий дефект.",
+      "keyPoints": [
+        "Собирать evidence первого падения",
+        "Искать shared state и недетерминизм",
+        "Quarantine имеет владельца и срок"
+      ],
+      "sources": [
+        {
+          "title": "pytest: Flaky tests",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html"
+        }
+      ]
+    },
+    {
+      "id": "cicd-008",
+      "topic": "cicd",
+      "title": "Подпись, SBOM и provenance",
+      "question": "Команда добавила подпись контейнерного image и утверждает, что теперь любой подписанный образ безопасен. Что реально подтверждается и что нужно проверять при deploy?",
+      "answer": "Подпись связывает артефакт с доверенной identity в принятой модели ключей; provenance описывает происхождение и процесс сборки, SBOM — состав. Ни один из этих документов сам по себе не доказывает отсутствие уязвимостей или вредоносного поведения.\n\nПри deploy проверю digest, доверенного подписанта, репозиторий, commit и разрешённый workflow/build context в attestations. Настрою политику проверки, а не только генерацию документов. Дополнительно нужны review, тесты, vulnerability management и защита builder; подписанный результат скомпрометированного процесса остаётся опасным.",
+      "keyPoints": [
+        "Различать подпись, provenance и SBOM",
+        "Проверять identity и policy при потреблении",
+        "Защитить builder и сохранить остальные проверки"
+      ],
+      "sources": [
+        {
+          "title": "GitHub Actions: Artifact attestations",
+          "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+        }
+      ]
+    },
+    {
+      "id": "observability-001",
+      "topic": "observability",
+      "title": "SLI, SLO и error budget",
+      "question": "Для API предложили SLO 99.9%, измеряемый по uptime процесса. Какие уточнения нужны, чтобы SLO отражал опыт пользователей, и как посчитать error budget?",
+      "answer": "Определю пользовательскую операцию, точку измерения, валидные события и критерий успеха: например, корректный ответ за установленное время. Uptime процесса не показывает ошибки и задержки запросов. Зафиксирую окно, исключения, обработку отсутствующих данных и область сервиса.\n\nДля request-based SLO 99.9% бюджет ошибок составляет 0.1% учитываемых запросов: при миллионе запросов это 1000. Для time-based SLO расчёт иной. Согласую политику действий при расходовании бюджета: приоритет исправлений, ограничения рискованных изменений и владельца решения. Цель должна учитывать реальные потребности пользователей и измеримость.",
+      "keyPoints": [
+        "SLI измеряет пользовательский результат",
+        "Указать окно, знаменатель и критерий good event",
+        "Error budget связан с политикой действий"
+      ],
+      "sources": [
+        {
+          "title": "Google SRE Workbook: Implementing SLOs",
+          "url": "https://sre.google/workbook/implementing-slos/"
+        }
+      ]
+    },
+    {
+      "id": "observability-002",
+      "topic": "observability",
+      "title": "Алерт по burn rate",
+      "question": "У сервиса SLO 99.9%. За последний час доля ошибок 1%, но суточный график выглядит почти нормальным. Как оценить ситуацию и построить алерт, замечающий быстрые и медленные нарушения?",
+      "answer": "Burn rate — отношение наблюдаемой доли плохих событий к допустимой: 0.01 / 0.001 = 10. Ошибки расходуют бюджет значительно быстрее допустимой доли, хотя длинное среднее сглаживает эпизод. Оценю объём запросов и уже потраченный бюджет, чтобы низкий трафик не дал ложную уверенность или шум.\n\nИспользую несколько burn-rate правил с длинным и коротким окнами: длинное подтверждает значимый расход, короткое — что проблема продолжается. Быстрый расход требует срочного действия, медленный может создавать задачу. Пороги выберу по желаемому времени реакции и доле бюджета, затем проверю на исторических инцидентах.",
+      "keyPoints": [
+        "Burn rate равен error ratio / допустимый ratio",
+        "Сочетать длинное и короткое окна",
+        "Учесть низкий трафик и время реакции"
+      ],
+      "sources": [
+        {
+          "title": "Google SRE Workbook: Alerting on SLOs",
+          "url": "https://sre.google/workbook/alerting-on-slos/"
+        }
+      ]
+    },
+    {
+      "id": "observability-003",
+      "topic": "observability",
+      "title": "Почему нельзя усреднять p95",
+      "question": "Каждый instance экспортирует p95 latency через summary. На dashboard взяли avg этих p95 и назвали результат p95 сервиса. В чём ошибка и как получить общую оценку?",
+      "answer": "Квантили отдельных распределений нельзя корректно объединить простым средним: instances обслуживают разное число запросов и имеют разные распределения. Даже взвешенное среднее локальных p95 не даёт общий p95. Для агрегации нужны данные о распределении, например совместимые histogram buckets.\n\nДля classic histogram использую histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))). Сохраню нужные группирующие labels для отдельных сервисов. Проверю совпадение bucket boundaries и точность около SLO-порога; histogram даёт оценку, зависящую от разрешения. Для native histograms применяется соответствующая форма запроса.",
+      "keyPoints": [
+        "Среднее квантилей не является общим квантилем",
+        "Агрегировать распределения, затем считать quantile",
+        "Учитывать buckets, окно и группировку"
+      ],
+      "sources": [
+        {
+          "title": "Prometheus: Histograms and summaries",
+          "url": "https://prometheus.io/docs/practices/histograms/"
+        }
+      ]
+    },
+    {
+      "id": "observability-004",
+      "topic": "observability",
+      "title": "Counter сбросился после restart",
+      "question": "На графике числа запросов после restart появились отрицательные значения, а общий RPS рассчитан через изменение суммы counters. Как исправить запрос?",
+      "answer": "Counter обычно растёт до сброса при перезапуске. Для RPS применяю rate к каждой исходной серии, затем суммирую: sum by (job) (rate(http_requests_total[5m])). Так Prometheus может обнаруживать resets отдельных instances; предварительная агрегация может скрыть их.\n\nПроверю scrape interval, окно запроса, пропуски данных и смену labels. Для числа событий за интервал подходит increase с пониманием экстраполяции; gauge требует другой интерпретации. Сверю результат с источником трафика и убедюсь, что метрика не считает retries как новые пользовательские операции без явного решения.",
+      "keyPoints": [
+        "Сначала rate по каждой серии, потом sum",
+        "Учитывать resets и scrape interval",
+        "Различать counters, gauges и бизнес-события"
+      ],
+      "sources": [
+        {
+          "title": "Prometheus: Query functions",
+          "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+        }
+      ]
+    },
+    {
+      "id": "observability-005",
+      "topic": "observability",
+      "title": "Взрыв cardinality после новой метрики",
+      "question": "После добавления user_id и полного URL в labels метрики HTTP Prometheus резко увеличил потребление памяти. Почему и как сохранить полезную диагностику?",
+      "answer": "Каждая уникальная комбинация labels создаёт отдельную time series; user_id и URL с динамическими параметрами практически не ограничены. Оценю число активных серий, churn и вклад метрики, затем заменю URL на route template и удалю высококардинальные identifiers.\n\nДетали конкретного запроса перенесу в структурированные logs/traces с контролем персональных данных; метрики оставлю для агрегатов. Ограничу допустимые значения labels и проверю instrumentation до rollout. Recording rules не отменяют стоимость уже принятых исходных серий; временный scrape/drop-filter снижает нагрузку, но первопричину исправляю у источника.",
+      "keyPoints": [
+        "Считать уникальные комбинации labels",
+        "Нормализовать route и убрать unbounded identifiers",
+        "Logs/traces для деталей отдельного запроса"
+      ],
+      "sources": [
+        {
+          "title": "Prometheus: Instrumentation",
+          "url": "https://prometheus.io/docs/practices/instrumentation/"
+        }
+      ]
+    },
+    {
+      "id": "observability-006",
+      "topic": "observability",
+      "title": "Зелёный dashboard при отсутствии данных",
+      "question": "Exporter перестал отдавать метрики, и график ошибок стал пустым. Дежурный считает, что ошибок больше нет. Как построишь контроль отсутствующих данных?",
+      "answer": "Отсутствие измерения не означает нулевое значение. Разделю успешный scrape с нулём, неуспешный scrape, исчезнувший target и ошибку самого datasource. Проверю up, состояние discovery, freshness и ожидаемый перечень targets; одного up == 0 недостаточно для исчезнувшей из discovery серии.\n\nНастрою явные правила missing data и обработку No Data/Error в Grafana-managed alerts, учитывая временные jobs и maintenance. Протестирую отключение exporter и datasource и доставку уведомления. Сам путь мониторинга тоже нуждается во внешней проверке, чтобы его отказ не выглядел восстановлением сервиса.",
+      "keyPoints": [
+        "No data не равно нулю",
+        "Различать down, missing target и datasource error",
+        "Проверить отказ всей цепочки мониторинга"
+      ],
+      "sources": [
+        {
+          "title": "Grafana: No Data and Error states",
+          "url": "https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rule-evaluation/nodata-and-error-states/"
+        }
+      ]
+    },
+    {
+      "id": "observability-007",
+      "topic": "observability",
+      "title": "Разорванная трассировка запроса",
+      "question": "Запрос проходит ingress, API и очередь, затем worker. В tracing видны отдельные несвязанные spans. Как восстановишь причинную связь и свяжешь её с logs?",
+      "answer": "Проверю inject/extract trace context на каждом переходе и поддержку propagator обеими сторонами. Для HTTP часто используется W3C traceparent; для очереди контекст переносится в metadata сообщения, а связь consumer span выбирается по модели обработки, включая span links. Асинхронный код должен сохранять корректный context.\n\nДобавлю trace_id/span_id в структурированные logs и проверю sampling, чтобы не принять отсутствие сохранённого span за сбой propagation. Не передаю секреты в baggage и не превращаю trace_id в label обычной метрики. Проверю один тестовый запрос от начала до конца, включая retry и batch consumption.",
+      "keyPoints": [
+        "Inject/extract контекста на каждом переходе",
+        "Учесть async, queues и span links",
+        "Корреляция logs и проверка sampling"
+      ],
+      "sources": [
+        {
+          "title": "OpenTelemetry: Context propagation",
+          "url": "https://opentelemetry.io/docs/concepts/context-propagation/"
+        },
+        {
+          "title": "OpenTelemetry: Traces",
+          "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        }
+      ]
+    },
+    {
+      "id": "observability-008",
+      "topic": "observability",
+      "title": "Сотни алертов на один инцидент",
+      "question": "При отказе БД дежурный получает сотни уведомлений: CPU, restart, latency и ошибки каждого Pod. Как сократишь шум, сохранив обнаружение важных проблем?",
+      "answer": "Определю, какие сигналы требуют немедленного человеческого действия и отражают пользовательское влияние. Сгруппирую уведомления по сервису/инциденту, настрою deduplication и inhibition зависимых симптомов при подтверждённой общей причине. Диагностические метрики сохраняются на dashboard, даже если не вызывают pager.\n\nУ каждого срочного алерта должны быть владелец, понятное действие и runbook. Проверю условия firing/resolution, длительность и маршрут уведомления. После реальных инцидентов оценю пропущенные случаи и бесполезные pages; избыточное подавление тоже опасно, поэтому проверяю независимые отказные сценарии.",
+      "keyPoints": [
+        "Pager должен требовать конкретного действия",
+        "Grouping, deduplication и осмысленное inhibition",
+        "Проверять пропуски и полезность уведомлений"
+      ],
+      "sources": [
+        {
+          "title": "Google SRE: Monitoring Distributed Systems",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        }
+      ]
+    }
+  ]
+}

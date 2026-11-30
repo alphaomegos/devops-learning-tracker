@@ -1,16 +1,13 @@
-# Python venv
-venv/
-app/venv/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Build artifacts
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
 dist/
-build/
-*.egg-info/
-
-# IDE
+coverage/
+*.log
+.DS_Store
 .vscode/
 .idea/
